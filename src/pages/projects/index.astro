@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const projects = [
+  {
+    number: "01",
+    title: "Semantic Search",
+    category: "Information Retrieval / AI",
+    description:
+      "Arquitetura experimental para recuperação semântica de informação científica, combinando busca lexical, embeddings e técnicas de reranking.",
+    technologies: ["Python", "Embeddings", "Qdrant", "Reranking"],
+    status: "Research project",
+  },
+  {
+    number: "02",
+    title: "SciELO RAG",
+    category: "Generative AI / Research",
+    description:
+      "Pipeline experimental de recuperação aumentada por geração para exploração e descoberta de conhecimento científico.",
+    technologies: ["RAG", "LLM", "Python", "Vector Search"],
+    status: "Research project",
+  },
+  {
+    number: "03",
+    title: "Scientific Metadata",
+    category: "Open Science / Metadata",
+    description:
+      "Investigação de modelos para integração, normalização e enriquecimento semântico de metadados científicos provenientes de diferentes fontes abertas.",
+    technologies: ["Open Science", "Metadata", "Knowledge Graphs"],
+    status: "Research",
+  },
+  {
+    number: "04",
+    title: "Web & Software",
+    category: "Software Engineering",
+    description:
+      "Desenvolvimento de aplicações web, sistemas administrativos, APIs e ferramentas voltadas à organização e disseminação de informação.",
+    technologies: ["Python", "Django", "APIs", "Web"],
+    status: "Development",
+  },
+];
+---
+
+<BaseLayout
+  title="Projects — Felipe Assunção"
+  description="Projetos de inteligência artificial, machine learning, recuperação de informação e desenvolvimento de software."
+>
+  <section class="projects-page">
+
+    <header class="intro">
+      <p class="eyebrow">01 / Projects</p>
+
+      <h1>
+        Building systems<br />
+        for knowledge.
+      </h1>
+
+      <p class="lead">
+        Projetos que exploram a interseção entre inteligência artificial,
+        recuperação de informação, ciência aberta e desenvolvimento de
+        software.
+      </p>
+    </header>
+
+    <div class="project-list">
+      {
+        projects.map((project) => (
+          <article class="project">
+            <div class="project-number">{project.number}</div>
+
+            <div class="project-content">
+              <p class="category">{project.category}</p>
+
+              <h2>{project.title}</h2>
+
+              <p class="description">
+                {project.description}
+              </p>
+
+              <div class="technologies">
+                {project.technologies.map((technology) => (
+                  <span>{technology}</span>
+                ))}
+              </div>
+
+              <p class="status">{project.status}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .projects-page {
+    padding: 120px 0 100px;
+  }
+
+  .intro {
+    max-width: 950px;
+    padding-bottom: 110px;
+  }
+
+  .eyebrow,
+  .category,
+  .status {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 25px 0 40px;
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+  }
+
+  .lead {
+    max-width: 700px;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .project-list {
+    border-top: 1px solid #ccc;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    min-height: 360px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .project-number {
+    padding-top: 38px;
+    font-weight: 700;
+    color: #777;
+  }
+
+  .project-content {
+    padding: 38px 0 50px;
+    border-left: 1px solid #ccc;
+    padding-left: 40px;
+  }
+
+  .category {
+    color: #777;
+  }
+
+  h2 {
+    margin: 20px 0;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+  }
+
+  .description {
+    max-width: 700px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+  }
+
+  .technologies span {
+    padding: 7px 11px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  .status {
+    margin-top: 30px;
+    color: #777;
+  }
+
+  @media (max-width: 700px) {
+    .projects-page {
+      padding-top: 80px;
+    }
+
+    .project {
+      grid-template-columns: 55px 1fr;
+    }
+
+    .project-content {
+      padding-left: 20px;
+    }
+  }
+</style>

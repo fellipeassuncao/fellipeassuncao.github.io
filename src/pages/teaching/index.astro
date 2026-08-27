@@ -1,0 +1,184 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const subjects = [
+  "Programação",
+  "Inteligência Artificial",
+  "Machine Learning",
+  "Ciência de Dados",
+  "Tecnologia e Informação",
+  "Computação",
+];
+---
+
+<BaseLayout
+  title="Teaching — Felipe Assunção"
+  description="Ensino, programação, inteligência artificial, machine learning e computação."
+>
+  <section class="teaching-page">
+
+    <header class="intro">
+      <p class="eyebrow">03 / Teaching</p>
+
+      <h1>
+        Teaching<br />
+        technology.
+      </h1>
+
+      <p class="lead">
+        Ensinar tecnologia é também uma forma de investigar como as pessoas
+        aprendem, constroem conhecimento e transformam ideias em sistemas.
+      </p>
+    </header>
+
+    <section class="subjects">
+
+      <div class="section-title">
+        <span>Areas</span>
+      </div>
+
+      <div class="subject-list">
+        {
+          subjects.map((subject, index) => (
+            <div class="subject">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h2>{subject}</h2>
+            </div>
+          ))
+        }
+      </div>
+
+    </section>
+
+    <section class="education">
+      <p class="eyebrow">Approach</p>
+
+      <h2>
+        Explicar.<br />
+        Experimentar.<br />
+        Construir.
+      </h2>
+
+      <p>
+        Meu interesse no ensino está na aproximação entre fundamentos
+        conceituais e experimentação prática, utilizando programação,
+        projetos e resolução de problemas como instrumentos de aprendizagem.
+      </p>
+    </section>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .teaching-page {
+    padding: 120px 0 100px;
+  }
+
+  .intro {
+    max-width: 950px;
+    padding-bottom: 110px;
+  }
+
+  .eyebrow,
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 25px 0 40px;
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+  }
+
+  .lead {
+    max-width: 700px;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .subjects {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .section-title {
+    padding-top: 35px;
+    color: #777;
+  }
+
+  .subject-list {
+    border-left: 1px solid #ccc;
+  }
+
+  .subject {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    align-items: center;
+    padding: 25px 0 25px 40px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .subject:last-child {
+    border-bottom: none;
+  }
+
+  .subject span {
+    color: #777;
+    font-size: 0.8rem;
+  }
+
+  .subject h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    letter-spacing: -0.04em;
+  }
+
+  .education {
+    max-width: 850px;
+    padding: 120px 0;
+  }
+
+  .education h2 {
+    margin: 25px 0 40px;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .education p:last-child {
+    max-width: 700px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  @media (max-width: 700px) {
+    .teaching-page {
+      padding-top: 80px;
+    }
+
+    .subjects {
+      grid-template-columns: 1fr;
+    }
+
+    .section-title {
+      padding: 25px 0;
+    }
+
+    .subject-list {
+      border-left: none;
+      border-top: 1px solid #ccc;
+    }
+
+    .subject {
+      padding-left: 0;
+    }
+  }
+</style>

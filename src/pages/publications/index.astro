@@ -1,0 +1,219 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { publications } from "../../data/publications";
+
+const years = [...new Set(publications.map((publication) => publication.year))]
+  .sort((a, b) => b - a);
+
+const totalCitations = publications.reduce(
+  (total, publication) => total + (publication.citations ?? 0),
+  0
+);
+---
+
+<BaseLayout
+  title="Publications — Felipe Assunção"
+  description="Publicações científicas de Felipe Assunção nas áreas de inteligência artificial, ciência da informação, computação e tecnologia."
+>
+  <section class="publications-page">
+
+    <header class="intro">
+      <p class="eyebrow">Research / Publications</p>
+
+      <h1>
+        Research at the intersection of
+        information, artificial intelligence
+        and knowledge.
+      </h1>
+
+      <p class="lead">
+        Minha produção científica reúne pesquisas em Ciência da Informação,
+        Inteligência Artificial, visão computacional, organização do
+        conhecimento e tecnologia.
+      </p>
+
+      <div class="stats">
+        <div>
+          <strong>{publications.length}</strong>
+          <span>publicações</span>
+        </div>
+
+        <div>
+          <strong>{years[years.length - 1]}–{years[0]}</strong>
+          <span>período</span>
+        </div>
+
+        <div>
+          <strong>{totalCitations}</strong>
+          <span>citações registradas</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="publication-list">
+      {
+        years.map((year) => (
+          <section class="year-group">
+            <div class="year">{year}</div>
+
+            <div class="year-publications">
+              {publications
+                .filter((publication) => publication.year === year)
+                .map((publication) => (
+                  <article class="publication">
+                    <div class="publication-main">
+                      <h2>{publication.title}</h2>
+
+                      <div class="metadata">
+                        {publication.language && (
+                          <span>{publication.language}</span>
+                        )}
+
+                        {publication.citations !== undefined && (
+                          <span>
+                            {publication.citations}{" "}
+                            {publication.citations === 1
+                              ? "citação"
+                              : "citações"}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .publications-page {
+    padding: 120px 0 100px;
+  }
+
+  .intro {
+    max-width: 1000px;
+    padding-bottom: 100px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 1000px;
+    margin: 25px 0 40px;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+  }
+
+  .lead {
+    max-width: 700px;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #ddd;
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .stats strong {
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+  }
+
+  .stats span {
+    font-size: 0.8rem;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .publication-list {
+    border-top: 1px solid #ccc;
+  }
+
+  .year-group {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .year {
+    padding: 35px 20px 35px 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .year-publications {
+    border-left: 1px solid #ccc;
+  }
+
+  .publication {
+    padding: 35px 0 35px 40px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .publication:last-child {
+    border-bottom: none;
+  }
+
+  .publication h2 {
+    max-width: 800px;
+    margin: 0;
+    font-size: clamp(1.3rem, 2.2vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+
+  .metadata {
+    display: flex;
+    gap: 20px;
+    margin-top: 18px;
+    color: #777;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 700px) {
+    .publications-page {
+      padding-top: 80px;
+    }
+
+    .stats {
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .year-group {
+      grid-template-columns: 70px 1fr;
+    }
+
+    .publication {
+      padding-left: 20px;
+    }
+
+    .year {
+      padding-right: 10px;
+    }
+  }
+</style>

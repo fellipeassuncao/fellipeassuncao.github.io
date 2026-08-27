@@ -1,17 +1,653 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 
+const featuredProjects = [
+  {
+    number: "01",
+    title: "Semantic Search",
+    description:
+      "Sistema experimental de recuperação de informação científica combinando busca lexical, embeddings e reranking.",
+    category: "AI / Information Retrieval",
+    link: "/projects",
+  },
+  {
+    number: "02",
+    title: "Scientific Metadata",
+    description:
+      "Pesquisa sobre integração e enriquecimento semântico de metadados científicos em ecossistemas de Ciência Aberta.",
+    category: "Open Science / Metadata",
+    link: "/research",
+  },
+  {
+    number: "03",
+    title: "SciELO RAG",
+    description:
+      "Exploração de RAG e modelos de linguagem para descoberta e recuperação de conhecimento científico.",
+    category: "Generative AI / RAG",
+    link: "/projects",
+  },
+];
+
+const publications = [
+  {
+    year: 2026,
+    title:
+      "A INTELIGÊNCIA ARTIFICIAL GENERATIVA DA EDUCAÇÃO SUPERIOR A DISTÂNCIA: DESAFIOS ÉTICOS NA PRODUÇÃO DE CONTEÚDO",
+  },
+  {
+    year: 2025,
+    title:
+      "Inteligência artificial e a indexação de imagens com o Método Iconográfico de Panofsky",
+  },
+  {
+    year: 2025,
+    title:
+      "Use of Generative Artificial Intelligence and Ontologies for Thematic Indexing of Images: A Panofskian Iconographic Approach",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Felipe Assunção — AI, Research & Technology"
+  description="Felipe Assunção — Machine Learning, inteligência artificial, ciência da informação, pesquisa e educação."
+>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-meta">
+      <span>AI / RESEARCH / EDUCATION</span>
+      <span>BELO HORIZONTE · BRAZIL</span>
+    </div>
+
+    <h1>
+      I build<br />
+      <span>systems for</span><br />
+      knowledge.
+    </h1>
+
+    <div class="hero-bottom">
+
+      <p>
+        Felipe Assunção is a researcher, educator and technology professional
+        working at the intersection of artificial intelligence, information
+        retrieval and knowledge organization.
+      </p>
+
+      <a class="hero-link" href="/projects">
+        Explore my work
+        <span>↗</span>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- INTRO -->
+  <section class="intro-section">
+
+    <div class="section-number">
+      00 / About
+    </div>
+
+    <div class="intro-content">
+
+      <p class="large-text">
+        I am interested in how technology can help people
+        <em>discover, organize and understand knowledge.</em>
+      </p>
+
+      <p>
+        My work connects software engineering, machine learning and
+        information science. I develop experimental systems while researching
+        new approaches to scientific information discovery.
+      </p>
+
+      <a href="/about" class="text-link">
+        More about me ↗
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURED PROJECTS -->
+  <section class="projects-section">
+
+    <div class="section-header">
+      <span>01 / Selected Projects</span>
+
+      <a href="/projects">
+        View all projects ↗
+      </a>
+    </div>
+
+    <div class="project-list">
+
+      {
+        featuredProjects.map((project) => (
+          <a href={project.link} class="project-card">
+
+            <span class="project-number">
+              {project.number}
+            </span>
+
+            <div class="project-info">
+
+              <span class="project-category">
+                {project.category}
+              </span>
+
+              <h2>{project.title}</h2>
+
+              <p>
+                {project.description}
+              </p>
+
+            </div>
+
+            <span class="project-arrow">
+              ↗
+            </span>
+
+          </a>
+        ))
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- RESEARCH -->
+  <section class="research-section">
+
+    <div class="section-number">
+      02 / Research
+    </div>
+
+    <div class="research-content">
+
+      <span class="small-label">
+        CURRENT RESEARCH
+      </span>
+
+      <h2>
+        Ciência Aberta<br />
+        & Descoberta<br />
+        Semântica
+      </h2>
+
+      <p>
+        Investigation of hybrid architectures for indexing and ranking
+        scientific literature using open metadata, semantic representations,
+        embeddings and artificial intelligence.
+      </p>
+
+      <a href="/research" class="text-link">
+        Explore research ↗
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- PUBLICATIONS -->
+  <section class="publications-section">
+
+    <div class="section-header">
+
+      <span>03 / Publications</span>
+
+      <a href="/publications">
+        All publications ↗
+      </a>
+
+    </div>
+
+    <div class="publication-list">
+
+      {
+        publications.map((publication) => (
+          <a href="/publications" class="publication-card">
+
+            <span class="publication-year">
+              {publication.year}
+            </span>
+
+            <h2>
+              {publication.title}
+            </h2>
+
+            <span class="publication-arrow">
+              ↗
+            </span>
+
+          </a>
+        ))
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- TEACHING -->
+  <section class="teaching-section">
+
+    <div class="section-number">
+      04 / Teaching
+    </div>
+
+    <div class="teaching-content">
+
+      <h2>
+        Teaching<br />
+        technology.
+      </h2>
+
+      <p>
+        I teach programming, artificial intelligence, machine learning and
+        computational thinking, connecting theoretical foundations with
+        practical experimentation.
+      </p>
+
+      <a href="/teaching" class="text-link">
+        Teaching ↗
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+
+    <p class="small-label">
+      HAVE AN IDEA?
+    </p>
+
+    <h2>
+      Let's build<br />
+      something.
+    </h2>
+
+    <a href="/contact" class="contact-link">
+      Get in touch ↗
+    </a>
+
+  </section>
+
+</BaseLayout>
+
+
+<style>
+
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px 0 70px;
+  }
+
+  .hero-meta,
+  .section-header,
+  .section-number,
+  .small-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    margin: auto 0;
+    font-size: clamp(4.5rem, 11vw, 11rem);
+    line-height: 0.82;
+    letter-spacing: -0.08em;
+    font-weight: 600;
+  }
+
+  .hero h1 span {
+    color: #777;
+  }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+
+  .hero-bottom p {
+    max-width: 600px;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .hero-link,
+  .text-link,
+  .contact-link {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .hero-link {
+    justify-self: end;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 6px;
+  }
+
+  .hero-link span {
+    margin-left: 25px;
+  }
+
+
+  /* INTRO */
+
+  .intro-section {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding: 150px 0;
+    border-top: 1px solid #ccc;
+  }
+
+  .section-number {
+    justify-content: flex-start;
+    color: #777;
+  }
+
+  .intro-content {
+    max-width: 850px;
+  }
+
+  .large-text {
+    margin: 0 0 45px;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .large-text em {
+    font-style: normal;
+    color: #777;
+  }
+
+  .intro-content p:not(.large-text) {
+    max-width: 650px;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: #555;
+    margin-bottom: 35px;
+  }
+
+
+  /* PROJECTS */
+
+  .projects-section {
+    padding: 100px 0;
+  }
+
+  .section-header {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .section-header a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-list {
+    border-bottom: 1px solid #ccc;
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 100px 1fr 50px;
+    gap: 30px;
+    padding: 45px 0;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+    transition: padding 0.25s ease;
+  }
+
+  .project-card:last-child {
+    border-bottom: none;
+  }
+
+  .project-card:hover {
+    padding-left: 15px;
+  }
+
+  .project-number {
+    color: #777;
+    font-size: 0.8rem;
+  }
+
+  .project-category {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #777;
+  }
+
+  .project-info h2 {
+    margin: 15px 0;
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .project-info p {
+    max-width: 650px;
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .project-arrow {
+    font-size: 1.2rem;
+  }
+
+
+  /* RESEARCH */
+
+  .research-section {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding: 150px 0;
+    border-top: 1px solid #ccc;
+  }
+
+  .research-content {
+    max-width: 900px;
+  }
+
+  .small-label {
+    justify-content: flex-start;
+    color: #777;
+  }
+
+  .research-content h2 {
+    margin: 30px 0 45px;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.85;
+    letter-spacing: -0.075em;
+  }
+
+  .research-content p {
+    max-width: 650px;
+    margin-bottom: 35px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+
+  /* PUBLICATIONS */
+
+  .publications-section {
+    padding: 100px 0;
+  }
+
+  .publication-list {
+    border-bottom: 1px solid #ccc;
+  }
+
+  .publication-card {
+    display: grid;
+    grid-template-columns: 100px 1fr 50px;
+    gap: 30px;
+    padding: 35px 0;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .publication-card:last-child {
+    border-bottom: none;
+  }
+
+  .publication-year {
+    color: #777;
+    font-size: 0.8rem;
+  }
+
+  .publication-card h2 {
+    margin: 0;
+    max-width: 800px;
+    font-size: clamp(1.4rem, 2.5vw, 2.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+
+  /* TEACHING */
+
+  .teaching-section {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding: 150px 0;
+    border-top: 1px solid #ccc;
+  }
+
+  .teaching-content {
+    max-width: 850px;
+  }
+
+  .teaching-content h2 {
+    margin: 0 0 40px;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.85;
+    letter-spacing: -0.075em;
+  }
+
+  .teaching-content p {
+    max-width: 650px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 35px;
+  }
+
+
+  /* CONTACT */
+
+  .contact-section {
+    padding: 180px 0 140px;
+    border-top: 1px solid #ccc;
+  }
+
+  .contact-section h2 {
+    margin: 30px 0 60px;
+    font-size: clamp(5rem, 12vw, 12rem);
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+  }
+
+  .contact-link {
+    font-size: 1.1rem;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 7px;
+  }
+
+
+  /* MOBILE */
+
+  @media (max-width: 700px) {
+
+    .hero {
+      min-height: 80vh;
+      padding-top: 25px;
+    }
+
+    .hero-meta {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(4rem, 18vw, 7rem);
+    }
+
+    .hero-bottom {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .hero-link {
+      justify-self: start;
+    }
+
+    .intro-section,
+    .research-section,
+    .teaching-section {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 100px 0;
+    }
+
+    .section-number {
+      margin-bottom: 10px;
+    }
+
+    .project-card,
+    .publication-card {
+      grid-template-columns: 45px 1fr;
+      gap: 15px;
+    }
+
+    .project-arrow,
+    .publication-arrow {
+      display: none;
+    }
+
+    .project-card {
+      padding: 35px 0;
+    }
+
+    .research-content h2,
+    .teaching-content h2 {
+      font-size: clamp(3.5rem, 16vw, 6rem);
+    }
+
+    .contact-section {
+      padding: 120px 0;
+    }
+
+  }
+
+</style>

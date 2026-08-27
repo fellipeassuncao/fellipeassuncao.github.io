@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Sobre — Felipe Assunção"
+  description="Sobre Felipe Assunção, Machine Learning Engineer, pesquisador e professor."
+>
+  <section class="page">
+    <p class="eyebrow">About</p>
+
+    <h1>Construindo sistemas.<br />Investigando conhecimento.</h1>
+
+    <div class="content">
+      <p>
+        Sou Felipe Assunção, professor e engenheiro de Machine Learning,
+        interessado na interseção entre inteligência artificial, ciência,
+        tecnologia e conhecimento.
+      </p>
+
+      <p>
+        Meu trabalho envolve desenvolvimento de sistemas, recuperação de
+        informação, processamento de linguagem natural, ciência aberta e
+        aplicações de inteligência artificial.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    min-height: 75vh;
+    padding: 140px 0;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 900px;
+    margin: 25px 0 70px;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+  }
+
+  .content {
+    max-width: 700px;
+  }
+
+  .content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #555;
+  }
+</style>

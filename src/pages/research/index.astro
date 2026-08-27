@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const areas = [
+  {
+    title: "Artificial Intelligence",
+    description:
+      "Aplicação de técnicas de inteligência artificial para descoberta, organização e recuperação de informação.",
+  },
+  {
+    title: "Information Retrieval",
+    description:
+      "Busca lexical, representação vetorial, embeddings, recuperação híbrida e reranking.",
+  },
+  {
+    title: "Open Science",
+    description:
+      "Metadados científicos abertos, interoperabilidade e descoberta da produção científica.",
+  },
+  {
+    title: "Knowledge Organization",
+    description:
+      "Ontologias, tesauros, vocabulários e modelos semânticos aplicados à organização do conhecimento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Research — Felipe Assunção"
+  description="Pesquisa em inteligência artificial, ciência da informação, recuperação de informação e ciência aberta."
+>
+  <section class="research-page">
+
+    <header class="intro">
+      <p class="eyebrow">02 / Research</p>
+
+      <h1>
+        Investigating<br />
+        knowledge.
+      </h1>
+
+      <p class="lead">
+        Minha pesquisa explora como inteligência artificial, metadados
+        científicos e modelos semânticos podem melhorar a descoberta,
+        organização e acesso ao conhecimento.
+      </p>
+    </header>
+
+    <section class="research-focus">
+      <div class="section-label">
+        <span>Research focus</span>
+      </div>
+
+      <div class="areas">
+        {
+          areas.map((area, index) => (
+            <article>
+              <span class="index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <h2>{area.title}</h2>
+
+              <p>{area.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="main-research">
+      <p class="eyebrow">Current research</p>
+
+      <h2>
+        Ciência Aberta e<br />
+        Descoberta Semântica
+      </h2>
+
+      <p>
+        Investigação sobre uma arquitetura híbrida para indexação e
+        ranqueamento de artigos científicos em ecossistemas de metadados
+        abertos na América Latina.
+      </p>
+
+      <p>
+        O trabalho combina metadados científicos, representação semântica,
+        embeddings, recuperação híbrida, modelos de linguagem e avaliação
+        experimental de sistemas de busca.
+      </p>
+    </section>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .research-page {
+    padding: 120px 0 100px;
+  }
+
+  .intro {
+    max-width: 950px;
+    padding-bottom: 110px;
+  }
+
+  .eyebrow,
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 25px 0 40px;
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+  }
+
+  .lead {
+    max-width: 750px;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .research-focus {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .section-label {
+    padding-top: 35px;
+    color: #777;
+  }
+
+  .areas {
+    border-left: 1px solid #ccc;
+  }
+
+  .areas article {
+    padding: 35px 0 40px 40px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .areas article:last-child {
+    border-bottom: none;
+  }
+
+  .index {
+    font-size: 0.8rem;
+    color: #777;
+  }
+
+  .areas h2 {
+    margin: 15px 0 10px;
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+  }
+
+  .areas p,
+  .main-research p {
+    max-width: 700px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .main-research {
+    max-width: 850px;
+    padding: 120px 0;
+  }
+
+  .main-research h2 {
+    margin: 25px 0 40px;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+  }
+
+  .main-research p {
+    font-size: 1.15rem;
+  }
+
+  @media (max-width: 700px) {
+    .research-page {
+      padding-top: 80px;
+    }
+
+    .research-focus {
+      grid-template-columns: 1fr;
+    }
+
+    .section-label {
+      padding: 25px 0;
+    }
+
+    .areas {
+      border-left: none;
+      border-top: 1px solid #ccc;
+    }
+
+    .areas article {
+      padding-left: 0;
+    }
+  }
+</style>
