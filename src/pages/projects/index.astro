@@ -4,39 +4,53 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 const projects = [
   {
     number: "01",
+    title: "Expansor de Buscas",
+    category: "Information Retrieval / AI",
+    description:
+      "Ferramenta experimental para expansão multilíngue de consultas científicas, combinando modelos de linguagem e vocabulários controlados para auxiliar na construção de estratégias de busca.",
+    technologies: ["LLMs", "Thesauri", "Multilingual Search", "APIs"],
+    status: "Research prototype",
+    href: "/projects/expansor-de-buscas",
+  },
+  {
+    number: "02",
     title: "Semantic Search",
     category: "Information Retrieval / AI",
     description:
       "Arquitetura experimental para recuperação semântica de informação científica, combinando busca lexical, embeddings e técnicas de reranking.",
     technologies: ["Python", "Embeddings", "Qdrant", "Reranking"],
     status: "Research project",
+    href: "#",
   },
   {
-    number: "02",
+    number: "03",
     title: "SciELO RAG",
     category: "Generative AI / Research",
     description:
       "Pipeline experimental de recuperação aumentada por geração para exploração e descoberta de conhecimento científico.",
     technologies: ["RAG", "LLM", "Python", "Vector Search"],
     status: "Research project",
+    href: "#",
   },
   {
-    number: "03",
+    number: "04",
     title: "Scientific Metadata",
     category: "Open Science / Metadata",
     description:
       "Investigação de modelos para integração, normalização e enriquecimento semântico de metadados científicos provenientes de diferentes fontes abertas.",
     technologies: ["Open Science", "Metadata", "Knowledge Graphs"],
     status: "Research",
+    href: "#",
   },
   {
-    number: "04",
+    number: "05",
     title: "Web & Software",
     category: "Software Engineering",
     description:
       "Desenvolvimento de aplicações web, sistemas administrativos, APIs e ferramentas voltadas à organização e disseminação de informação.",
     technologies: ["Python", "Django", "APIs", "Web"],
     status: "Development",
+    href: "#",
   },
 ];
 ---
@@ -66,10 +80,16 @@ const projects = [
       {
         projects.map((project) => (
           <article class="project">
-            <div class="project-number">{project.number}</div>
+
+            <div class="project-number">
+              {project.number}
+            </div>
 
             <div class="project-content">
-              <p class="category">{project.category}</p>
+
+              <p class="category">
+                {project.category}
+              </p>
 
               <h2>{project.title}</h2>
 
@@ -83,8 +103,21 @@ const projects = [
                 ))}
               </div>
 
-              <p class="status">{project.status}</p>
+              <p class="status">
+                {project.status}
+              </p>
+
+              {project.href !== "#" && (
+                <a
+                  class="project-link"
+                  href={project.href}
+                >
+                  View project ↗
+                </a>
+              )}
+
             </div>
+
           </article>
         ))
       }
@@ -186,7 +219,22 @@ const projects = [
     color: #777;
   }
 
+  .project-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 5px;
+    font-weight: 600;
+  }
+
+  .project-link:hover {
+    opacity: 0.6;
+  }
+
   @media (max-width: 700px) {
+
     .projects-page {
       padding-top: 80px;
     }
