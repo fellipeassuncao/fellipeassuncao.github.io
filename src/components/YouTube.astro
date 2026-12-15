@@ -1,0 +1,119 @@
+---
+// Vídeo do YouTube que só carrega quando a pessoa clica (mais rápido e sem
+// cookies do YouTube até o clique). Usa youtube-nocookie.com.
+interface Props {
+  id: string;
+  list?: string;
+  title: string;
+}
+const { id, list, title } = Astro.props;
+const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const embed = list
+  ? `https://www.youtube-nocookie.com/embed/${id}?list=${list}&autoplay=1&rel=0`
+  : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+const watch = list
+  ? `https://www.youtube.com/watch?v=${id}&list=${list}`
+  : `https://www.youtube.com/watch?v=${id}`;
+---
+
+<div class="yt" data-embed={embed} data-title={title}>
+  <button type="button" class="yt-play">
+    <img src={thumb} alt="" width="480" height="360" loading="lazy" decoding="async" />
+    <span class="yt-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+    </span>
+    <span class="sr-only">Reproduzir vídeo: {title}</span>
+  </button>
+  <noscript>
+    <a href={watch}>Assistir no YouTube: {title}</a>
+  </noscript>
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__ytLite) return;
+    window.__ytLite = true;
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".yt-play");
+      if (!btn) return;
+      var box = btn.parentElement;
+      var iframe = document.createElement("iframe");
+      iframe.src = box.dataset.embed;
+      iframe.title = box.dataset.title;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      box.replaceChildren(iframe);
+      iframe.focus();
+    });
+  })();
+</script>
+
+<style>
+  .yt {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #1d1d1d;
+  }
+
+  .yt :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .yt-play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .yt-play img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+    transition: opacity 0.15s ease;
+  }
+
+  .yt-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+    border-radius: 50%;
+    background: #fff;
+    color: #171717;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .yt-play:hover img,
+  .yt-play:focus-visible img {
+    opacity: 1;
+  }
+
+  .yt-play:hover .yt-icon,
+  .yt-play:focus-visible .yt-icon {
+    transform: scale(1.08);
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .yt-play:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+</style>

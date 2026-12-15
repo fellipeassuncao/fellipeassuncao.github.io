@@ -1,79 +1,99 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { videos, repos } from "../../data/media";
+import { socialLinks } from "../../data/profile";
+
+const github = socialLinks.find((l) => l.label === "GitHub");
 
 const projects = [
   {
     number: "01",
     title: "Expansor de Buscas",
-    category: "Information Retrieval / AI",
+    category: "Recuperação da Informação / IA",
     description:
-      "Ferramenta experimental para expansão multilíngue de consultas científicas, combinando modelos de linguagem e vocabulários controlados para auxiliar na construção de estratégias de busca.",
-    technologies: ["LLMs", "Thesauri", "Multilingual Search", "APIs"],
-    status: "Research prototype",
+      "Ferramenta para expansão multilíngue de consultas científicas que combina tesauros especializados e modelos de linguagem para apoiar estratégias de busca. Desenvolvida no DATALAB/UFRGS e apresentada no VIII Encontro da ISKO Brasil.",
+    technologies: ["LLMs", "DeCS/MeSH", "AGROVOC", "Busca multilíngue", "APIs"],
+    status: "Protótipo de pesquisa · 2025",
     href: "/projects/expansor-de-buscas",
   },
   {
     number: "02",
-    title: "Semantic Search",
-    category: "Information Retrieval / AI",
+    title: "Enriquecimento semântico de metadados",
+    category: "Ciência Aberta / Organização do Conhecimento",
     description:
-      "Arquitetura experimental para recuperação semântica de informação científica, combinando busca lexical, embeddings e técnicas de reranking.",
-    technologies: ["Python", "Embeddings", "Qdrant", "Reranking"],
-    status: "Research project",
-    href: "#",
+      "Coleta e estruturação de metadados da SciELO em Ciências da Saúde, vinculação aos conceitos do DeCS/MeSH e regras de desambiguação conceitual.",
+    technologies: ["SciELO", "DeCS/MeSH", "Python", "Metadados"],
+    status: "Em desenvolvimento",
+    href: "/research",
   },
   {
     number: "03",
-    title: "SciELO RAG",
-    category: "Generative AI / Research",
+    title: "Busca híbrida e RAG científico",
+    category: "IA Generativa / Recuperação da Informação",
     description:
-      "Pipeline experimental de recuperação aumentada por geração para exploração e descoberta de conhecimento científico.",
-    technologies: ["RAG", "LLM", "Python", "Vector Search"],
-    status: "Research project",
-    href: "#",
+      "Comparação experimental entre busca lexical, busca semântica com embeddings e busca enriquecida por vocabulário, com recuperação aumentada por geração (RAG).",
+    technologies: ["Python", "Embeddings", "Busca vetorial", "RAG"],
+    status: "Em desenvolvimento",
+    href: "/research",
   },
   {
     number: "04",
-    title: "Scientific Metadata",
-    category: "Open Science / Metadata",
+    title: "Segmentação de úlceras por pressão",
+    category: "Visão Computacional",
     description:
-      "Investigação de modelos para integração, normalização e enriquecimento semântico de metadados científicos provenientes de diferentes fontes abertas.",
-    technologies: ["Open Science", "Metadata", "Knowledge Graphs"],
-    status: "Research",
-    href: "#",
+      "Método de segmentação de superpixels baseado em grafos para medir úlceras por pressão em imagens. Resultado do mestrado na PUC Minas, publicado na IEEE Latin America Transactions.",
+    technologies: ["Visão computacional", "Grafos", "Superpixels", "Python"],
+    status: "Concluído · 2022",
+    href: "https://ieeexplore.ieee.org/document/10244178",
   },
   {
     number: "05",
-    title: "Web & Software",
-    category: "Software Engineering",
+    title: "Python do Zero",
+    category: "Educação",
     description:
-      "Desenvolvimento de aplicações web, sistemas administrativos, APIs e ferramentas voltadas à organização e disseminação de informação.",
-    technologies: ["Python", "Django", "APIs", "Web"],
-    status: "Development",
+      "Curso de programação para iniciantes, com série de aulas introdutórias sobre Python e carreira em desenvolvimento, criado na Mentorama.",
+    technologies: ["Python", "Ensino", "Vídeo"],
+    status: "Concluído · 2020–2023",
     href: "#",
+  },
+  {
+    number: "06",
+    title: "PITANE · Portal de Informações sobre Tecnologia Assistiva",
+    category: "Acessibilidade / Gestão de Conteúdo",
+    description:
+      "Portal de Informações sobre Tecnologia Assistiva para Pessoas com Necessidades Especiais, do Núcleo de Apoio à Inclusão da PUC Minas. Desenvolvido em iniciação científica (2009–2010), com foco em acessibilidade e disseminação do conhecimento; publicado pela PUC Minas em 2014.",
+    technologies: ["Acessibilidade", "Usabilidade", "Joomla", "CMS"],
+    status: "Concluído · 2009–2014",
+    href: "http://www.contagem.pucminas.br/pitane/",
+    linkLabel: "Visitar o portal",
   },
 ];
 ---
 
 <BaseLayout
-  title="Projects — Felipe Assunção"
+  title="Projetos — Felipe Assunção"
   description="Projetos de inteligência artificial, machine learning, recuperação de informação e desenvolvimento de software."
 >
   <section class="projects-page">
 
     <header class="intro">
-      <p class="eyebrow">01 / Projects</p>
+      <p class="eyebrow">01 / Projetos</p>
 
       <h1>
-        Building systems<br />
-        for knowledge.
+        Sistemas para<br />
+        o conhecimento.
       </h1>
 
       <p class="lead">
-        Projetos que exploram a interseção entre inteligência artificial,
-        recuperação de informação, ciência aberta e desenvolvimento de
-        software.
+        Projetos que unem inteligência artificial, recuperação da informação,
+        organização do conhecimento, visão computacional e educação.
       </p>
+
+      {github && (
+        <a class="btn btn-outline" href={github.url} target="_blank" rel="noopener noreferrer">
+          Código no GitHub<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      )}
     </header>
 
     <div class="project-list">
@@ -107,14 +127,30 @@ const projects = [
                 {project.status}
               </p>
 
+              <div class="project-actions">
               {project.href !== "#" && (
                 <a
-                  class="project-link"
+                  class="btn btn-outline project-link"
                   href={project.href}
+                  target={project.href.startsWith("http") ? "_blank" : undefined}
+                  rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 >
-                  View project ↗
+                  {project.linkLabel ?? (project.href.startsWith("http") ? "Ver publicação" : "Ver projeto")}
+                  <span aria-hidden="true">→</span>
+                  {project.href.startsWith("http") && <span class="sr-only">(abre em nova aba)</span>}
                 </a>
               )}
+              {videos.filter((v) => v.project === project.title).map((v) => (
+                <a class="btn btn-outline" href={`/videos#video-${v.id}`}>
+                  <span aria-hidden="true">▶</span> Assistir vídeo
+                </a>
+              ))}
+              {repos.filter((r) => r.project === project.title).map((r) => (
+                <a class="btn btn-outline" href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer">
+                  Ver código<span class="sr-only"> (abre em nova aba)</span>
+                </a>
+              ))}
+              </div>
 
             </div>
 
@@ -154,36 +190,37 @@ const projects = [
 
   .lead {
     max-width: 700px;
+    margin-bottom: 36px;
     font-size: 1.25rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
   }
 
   .project-list {
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line);
   }
 
   .project {
     display: grid;
     grid-template-columns: 120px 1fr;
     min-height: 360px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line);
   }
 
   .project-number {
     padding-top: 38px;
     font-weight: 700;
-    color: #777;
+    color: var(--subtle);
   }
 
   .project-content {
     padding: 38px 0 50px;
-    border-left: 1px solid #ccc;
+    border-left: 1px solid var(--line);
     padding-left: 40px;
   }
 
   .category {
-    color: #777;
+    color: var(--subtle);
   }
 
   h2 {
@@ -197,7 +234,7 @@ const projects = [
     max-width: 700px;
     font-size: 1.15rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
   }
 
   .technologies {
@@ -209,28 +246,21 @@ const projects = [
 
   .technologies span {
     padding: 7px 11px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--line);
     border-radius: 999px;
     font-size: 0.8rem;
   }
 
   .status {
     margin-top: 30px;
-    color: #777;
+    color: var(--subtle);
   }
 
-  .project-link {
-    display: inline-block;
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 25px;
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 5px;
-    font-weight: 600;
-  }
-
-  .project-link:hover {
-    opacity: 0.6;
   }
 
   @media (max-width: 700px) {

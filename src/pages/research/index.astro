@@ -3,40 +3,55 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const areas = [
   {
-    title: "Artificial Intelligence",
+    title: "Organização do Conhecimento",
     description:
-      "Aplicação de técnicas de inteligência artificial para descoberta, organização e recuperação de informação.",
+      "Tesauros, ontologias e vocabulários controlados (DeCS/MeSH, AGROVOC) aplicados à indexação semântica.",
   },
   {
-    title: "Information Retrieval",
+    title: "Recuperação da Informação",
     description:
-      "Busca lexical, representação vetorial, embeddings, recuperação híbrida e reranking.",
+      "Busca lexical, representação vetorial, embeddings, recuperação híbrida e expansão multilíngue de consultas.",
   },
   {
-    title: "Open Science",
+    title: "Ciência Aberta",
     description:
-      "Metadados científicos abertos, interoperabilidade e descoberta da produção científica.",
+      "Metadados científicos abertos, interoperabilidade e descoberta da produção científica na América Latina.",
   },
   {
-    title: "Knowledge Organization",
+    title: "IA na Educação",
     description:
-      "Ontologias, tesauros, vocabulários e modelos semânticos aplicados à organização do conhecimento.",
+      "IA generativa na educação superior a distância, ética na produção de conteúdo e formação de professores.",
+  },
+];
+
+const groups = [
+  {
+    name: "DATALAB · UFRGS",
+    period: "2025 – atual",
+    description:
+      "Pesquisador bolsista em IA aplicada à indexação e recuperação de informação científica com tesauros da saúde (MeSH e DeCS).",
+  },
+  {
+    name: "NEEDED · UFMG",
+    period: "2024 – atual",
+    description:
+      "Pesquisador na linha Inteligência Artificial na Educação a Distância e Educação Digital, vinculada à DEDD/UFMG.",
   },
 ];
 ---
 
 <BaseLayout
-  title="Research — Felipe Assunção"
+  title="Pesquisa — Felipe Assunção"
   description="Pesquisa em inteligência artificial, ciência da informação, recuperação de informação e ciência aberta."
 >
   <section class="research-page">
 
     <header class="intro">
-      <p class="eyebrow">02 / Research</p>
+      <p class="eyebrow">02 / Pesquisa</p>
 
       <h1>
-        Investigating<br />
-        knowledge.
+        Investigar<br />
+        conhecimento.
       </h1>
 
       <p class="lead">
@@ -48,7 +63,7 @@ const areas = [
 
     <section class="research-focus">
       <div class="section-label">
-        <span>Research focus</span>
+        <span>Áreas</span>
       </div>
 
       <div class="areas">
@@ -68,8 +83,26 @@ const areas = [
       </div>
     </section>
 
+    <section class="research-focus groups">
+      <div class="section-label">
+        <span>Grupos</span>
+      </div>
+
+      <div class="areas">
+        {
+          groups.map((group) => (
+            <article>
+              <span class="index">{group.period}</span>
+              <h2>{group.name}</h2>
+              <p>{group.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
     <section class="main-research">
-      <p class="eyebrow">Current research</p>
+      <p class="eyebrow">Pesquisa em andamento</p>
 
       <h2>
         Ciência Aberta e<br />
@@ -77,15 +110,18 @@ const areas = [
       </h2>
 
       <p>
-        Investigação sobre uma arquitetura híbrida para indexação e
-        ranqueamento de artigos científicos em ecossistemas de metadados
-        abertos na América Latina.
+        Investigo como Sistemas de Organização do Conhecimento podem enriquecer
+        semanticamente os metadados de artigos científicos e melhorar a
+        recuperação da informação. O ponto de partida são os metadados da
+        SciELO em Ciências da Saúde, vinculados aos conceitos multilíngues do
+        DeCS/MeSH.
       </p>
 
       <p>
-        O trabalho combina metadados científicos, representação semântica,
-        embeddings, recuperação híbrida, modelos de linguagem e avaliação
-        experimental de sistemas de busca.
+        O protótipo compara três estratégias de recuperação: busca lexical,
+        busca semântica com embeddings e busca enriquecida por vocabulário
+        controlado. Em paralelo, conduzo uma revisão de escopo sobre o tema,
+        seguindo as diretrizes JBI e PRISMA-ScR.
       </p>
     </section>
 
@@ -121,28 +157,28 @@ const areas = [
     max-width: 750px;
     font-size: 1.25rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
   }
 
   .research-focus {
     display: grid;
     grid-template-columns: 180px 1fr;
-    border-top: 1px solid #ccc;
-    border-bottom: 1px solid #ccc;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   .section-label {
     padding-top: 35px;
-    color: #777;
+    color: var(--subtle);
   }
 
   .areas {
-    border-left: 1px solid #ccc;
+    border-left: 1px solid var(--line);
   }
 
   .areas article {
     padding: 35px 0 40px 40px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--line);
   }
 
   .areas article:last-child {
@@ -151,7 +187,7 @@ const areas = [
 
   .index {
     font-size: 0.8rem;
-    color: #777;
+    color: var(--subtle);
   }
 
   .areas h2 {
@@ -163,8 +199,12 @@ const areas = [
   .areas p,
   .main-research p {
     max-width: 700px;
-    color: #555;
+    color: var(--muted);
     line-height: 1.7;
+  }
+
+  .groups {
+    border-top: none;
   }
 
   .main-research {
@@ -198,7 +238,7 @@ const areas = [
 
     .areas {
       border-left: none;
-      border-top: 1px solid #ccc;
+      border-top: 1px solid var(--line);
     }
 
     .areas article {

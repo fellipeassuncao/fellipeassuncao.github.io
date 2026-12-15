@@ -1,0 +1,219 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { news, talks, organizing } from "../../data/news";
+---
+
+<BaseLayout
+  title="Notícias e palestras — Felipe Assunção"
+  description="Novidades, palestras, participação em eventos e mídia de Felipe Assunção, pesquisador em IA e Ciência da Informação."
+>
+  <section class="news-page">
+    <header class="intro">
+      <p class="eyebrow">Notícias</p>
+      <h1>O que há<br />de novo.</h1>
+      <p class="lead">
+        Publicações recentes, palestras, cursos e participação em eventos.
+      </p>
+    </header>
+
+    <section class="block" aria-labelledby="novidades">
+      <h2 class="label" id="novidades">Novidades</h2>
+      <ol class="items">
+        {news.map((item) => (
+          <li>
+            <span class="period">{item.year}</span>
+            <p>
+              {item.text}
+              {item.url && (
+                <>
+                  {" "}
+                  <a class="text-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                    Saiba mais<span class="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="palestras">
+      <h2 class="label" id="palestras">Palestras e mídia</h2>
+      <ol class="items">
+        {talks.map((talk) => (
+          <li>
+            <span class="period">{talk.year}</span>
+            <div>
+              <p class="kind">{talk.kind}</p>
+              <h3>
+                {talk.url ? (
+                  <a href={talk.url} target="_blank" rel="noopener noreferrer">
+                    {talk.title}<span class="sr-only"> (abre em nova aba)</span>
+                  </a>
+                ) : talk.title}
+              </h3>
+              <p class="meta">{talk.event}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block last" aria-labelledby="organizacao">
+      <h2 class="label" id="organizacao">Organização de eventos</h2>
+      <ol class="items">
+        {organizing.map((item) => (
+          <li>
+            <span class="period">{item.year}</span>
+            <p>
+              {item.url ? (
+                <a class="text-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.text}<span class="sr-only"> (abre em nova aba)</span>
+                </a>
+              ) : item.text}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .news-page {
+    padding: 120px 0 100px;
+  }
+
+  .intro {
+    max-width: 950px;
+    padding-bottom: 90px;
+  }
+
+  .eyebrow,
+  .label,
+  .kind {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 25px 0 40px;
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+  }
+
+  .lead {
+    max-width: 700px;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-top: 1px solid var(--line);
+  }
+
+  .block.last {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .label {
+    margin: 0;
+    padding-top: 35px;
+    color: var(--subtle);
+  }
+
+  .items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--line);
+  }
+
+  .items li {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 20px;
+    padding: 28px 0 28px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .items li:last-child {
+    border-bottom: none;
+  }
+
+  .period {
+    color: var(--subtle);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding-top: 3px;
+  }
+
+  .items p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.65;
+  }
+
+  .items .kind {
+    margin-bottom: 8px;
+    font-size: 0.72rem;
+    color: var(--subtle);
+  }
+
+  .items h3 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .items h3 a {
+    text-decoration: none;
+  }
+
+  .items h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .items .meta {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: var(--subtle);
+  }
+
+  @media (max-width: 700px) {
+    .news-page {
+      padding-top: 80px;
+    }
+
+    .block {
+      grid-template-columns: 1fr;
+    }
+
+    .label {
+      padding: 25px 0;
+    }
+
+    .items {
+      border-left: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .items li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding-left: 0;
+    }
+  }
+</style>

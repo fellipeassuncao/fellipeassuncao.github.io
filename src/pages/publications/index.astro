@@ -1,52 +1,87 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { publications } from "../../data/publications";
+import { profile } from "../../data/profile";
+import { publications, publicationTypes, toBibtex } from "../../data/publications";
 
 const years = [...new Set(publications.map((publication) => publication.year))]
   .sort((a, b) => b - a);
 
-const totalCitations = publications.reduce(
-  (total, publication) => total + (publication.citations ?? 0),
-  0
-);
+const countByType = publicationTypes
+  .map((type) => ({
+    type,
+    count: publications.filter((publication) => publication.type === type).length,
+  }))
+  .filter((item) => item.count > 0);
+
+const lattes = profile.links.find((link) => link.label === "Currículo Lattes");
+
+const schemaType: Record<string, string> = {
+  "Artigo em periódico": "ScholarlyArticle",
+  "Livro organizado": "Book",
+  "Capítulo de livro": "Chapter",
+  "Trabalho completo em evento": "ScholarlyArticle",
+  "Resumo expandido": "ScholarlyArticle",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Publicações de Felipe Moreira de Assunção",
+  itemListElement: publications.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": schemaType[p.type],
+      name: p.title,
+      datePublished: String(p.year),
+      author: p.authors.replace(/\s*\(orgs\.\)\s*$/, "").split(";").map((a) => ({ "@type": "Person", name: a.trim() })),
+      isPartOf: p.venue,
+      url: p.url,
+      sameAs: p.doi ? `https://doi.org/${p.doi}` : undefined,
+    },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Publications — Felipe Assunção"
-  description="Publicações científicas de Felipe Assunção nas áreas de inteligência artificial, ciência da informação, computação e tecnologia."
+  title="Publicações — Felipe Assunção"
+  jsonLd={jsonLd}
+  description="Produção científica de Felipe Assunção em Inteligência Artificial, Ciência da Informação, organização do conhecimento, visão computacional e educação digital."
 >
   <section class="publications-page">
 
     <header class="intro">
-      <p class="eyebrow">Research / Publications</p>
+      <p class="eyebrow">Pesquisa / Publicações</p>
 
       <h1>
-        Research at the intersection of
-        information, artificial intelligence
-        and knowledge.
+        Informação,
+        inteligência artificial
+        e conhecimento.
       </h1>
 
       <p class="lead">
-        Minha produção científica reúne pesquisas em Ciência da Informação,
-        Inteligência Artificial, visão computacional, organização do
-        conhecimento e tecnologia.
+        Produção em Ciência da Informação, Inteligência Artificial, visão
+        computacional, organização do conhecimento e educação digital.
+        {lattes && (
+          <>
+            {" "}A lista completa e atualizada está no{" "}
+            <a href={lattes.url} target="_blank" rel="noopener noreferrer">Currículo Lattes</a>.
+          </>
+        )}
       </p>
 
       <div class="stats">
         <div>
           <strong>{publications.length}</strong>
-          <span>publicações</span>
+          <span>trabalhos</span>
         </div>
 
-        <div>
-          <strong>{years[years.length - 1]}–{years[0]}</strong>
-          <span>período</span>
-        </div>
-
-        <div>
-          <strong>{totalCitations}</strong>
-          <span>citações registradas</span>
-        </div>
+        {countByType.map((item) => (
+          <div>
+            <strong>{item.count}</strong>
+            <span>{item.type}</span>
+          </div>
+        ))}
       </div>
     </header>
 
@@ -62,22 +97,32 @@ const totalCitations = publications.reduce(
                 .map((publication) => (
                   <article class="publication">
                     <div class="publication-main">
-                      <h2>{publication.title}</h2>
+                      <p class="type">{publication.type}</p>
+                      <h2 translate="no">
+                        {publication.url ? (
+                          <a href={publication.url} target="_blank" rel="noopener noreferrer">
+                            {publication.title} <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          publication.title
+                        )}
+                      </h2>
+
+                      <p class="authors" translate="no">{publication.authors}</p>
 
                       <div class="metadata">
-                        {publication.language && (
-                          <span>{publication.language}</span>
-                        )}
-
-                        {publication.citations !== undefined && (
-                          <span>
-                            {publication.citations}{" "}
-                            {publication.citations === 1
-                              ? "citação"
-                              : "citações"}
-                          </span>
+                        <span translate="no">{publication.venue}</span>
+                        {publication.doi && (
+                          <a href={`https://doi.org/${publication.doi}`} target="_blank" rel="noopener noreferrer">
+                            DOI {publication.doi}
+                          </a>
                         )}
                       </div>
+
+                      <details class="cite">
+                        <summary>Citar (BibTeX)</summary>
+                        <pre translate="no"><code>{toBibtex(publication)}</code></pre>
+                      </details>
                     </div>
                   </article>
                 ))}
@@ -119,15 +164,16 @@ const totalCitations = publications.reduce(
     max-width: 700px;
     font-size: 1.2rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
   }
 
   .stats {
     display: flex;
-    gap: 60px;
+    flex-wrap: wrap;
+    gap: 30px 50px;
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--line);
   }
 
   .stats div {
@@ -143,19 +189,19 @@ const totalCitations = publications.reduce(
 
   .stats span {
     font-size: 0.8rem;
-    color: #777;
+    color: var(--subtle);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
 
   .publication-list {
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line);
   }
 
   .year-group {
     display: grid;
     grid-template-columns: 140px 1fr;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line);
   }
 
   .year {
@@ -165,16 +211,95 @@ const totalCitations = publications.reduce(
   }
 
   .year-publications {
-    border-left: 1px solid #ccc;
+    border-left: 1px solid var(--line);
   }
 
   .publication {
     padding: 35px 0 35px 40px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--line);
   }
 
   .publication:last-child {
     border-bottom: none;
+  }
+
+  .type {
+    margin: 0 0 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .publication h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .publication h2 a:hover {
+    text-decoration: underline;
+  }
+
+  .authors {
+    max-width: 800px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .lead a {
+    color: inherit;
+  }
+
+  .cite {
+    margin-top: 16px;
+  }
+
+  .cite summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .cite summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cite summary::before {
+    content: "+";
+    margin-right: 8px;
+    font-weight: 700;
+  }
+
+  .cite[open] summary::before {
+    content: "−";
+  }
+
+  .cite summary:hover {
+    border-color: var(--text);
+  }
+
+  .cite pre {
+    max-width: 800px;
+    margin: 12px 0 0;
+    padding: 16px;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
   .publication h2 {
@@ -186,11 +311,17 @@ const totalCitations = publications.reduce(
     font-weight: 600;
   }
 
+  .metadata a {
+    color: inherit;
+  }
+
   .metadata {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    line-height: 1.5;
     margin-top: 18px;
-    color: #777;
+    color: var(--subtle);
     font-size: 0.8rem;
   }
 

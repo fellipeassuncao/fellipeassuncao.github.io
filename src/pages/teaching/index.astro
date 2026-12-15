@@ -2,27 +2,48 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const subjects = [
-  "Programação",
-  "Inteligência Artificial",
-  "Machine Learning",
-  "Ciência de Dados",
-  "Tecnologia e Informação",
-  "Computação",
+  {
+    period: "2026",
+    title: "Inteligência Artificial na Educação: ferramentas e estratégias para professores",
+    place: "Curso de Verão · DEDD/UFMG · 15 h",
+  },
+  {
+    period: "2025",
+    title: "Inteligência Artificial na Educação: ferramentas e estratégias para professores",
+    place: "Curso de Inverno · DEDD/UFMG · 15 h",
+  },
+  {
+    period: "2025",
+    title: "IA e Ciência Aberta: ferramentas e estratégias para o uso de dados abertos em pesquisas",
+    place: "Curso de curta duração",
+  },
+  {
+    period: "2020 – 2024",
+    title: "Redes Neurais Convolucionais e Processamento de Linguagem Natural",
+    place: "Professor · Instituto de Gestão em Tecnologia da Informação (IGTI)",
+  },
+  {
+    period: "2020 – 2023",
+    title: "Python do Zero",
+    place: "Mentor e desenvolvedor do curso · Mentorama",
+  },
 ];
+
+const committees = 7;
 ---
 
 <BaseLayout
-  title="Teaching — Felipe Assunção"
-  description="Ensino, programação, inteligência artificial, machine learning e computação."
+  title="Docência — Felipe Assunção"
+  description="Docência de Felipe Assunção em inteligência artificial, processamento de linguagem natural, programação e IA na educação."
 >
   <section class="teaching-page">
 
     <header class="intro">
-      <p class="eyebrow">03 / Teaching</p>
+      <p class="eyebrow">03 / Docência</p>
 
       <h1>
-        Teaching<br />
-        technology.
+        Ensinar<br />
+        tecnologia.
       </h1>
 
       <p class="lead">
@@ -34,15 +55,18 @@ const subjects = [
     <section class="subjects">
 
       <div class="section-title">
-        <span>Areas</span>
+        <span>Cursos e disciplinas</span>
       </div>
 
       <div class="subject-list">
         {
-          subjects.map((subject, index) => (
+          subjects.map((subject) => (
             <div class="subject">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h2>{subject}</h2>
+              <span>{subject.period}</span>
+              <div>
+                <h2>{subject.title}</h2>
+                <p class="place">{subject.place}</p>
+              </div>
             </div>
           ))
         }
@@ -51,7 +75,7 @@ const subjects = [
     </section>
 
     <section class="education">
-      <p class="eyebrow">Approach</p>
+      <p class="eyebrow">Abordagem</p>
 
       <h2>
         Explicar.<br />
@@ -63,6 +87,12 @@ const subjects = [
         Meu interesse no ensino está na aproximação entre fundamentos
         conceituais e experimentação prática, utilizando programação,
         projetos e resolução de problemas como instrumentos de aprendizagem.
+      </p>
+
+      <p class="note">
+        Participei de {committees} bancas de trabalho de conclusão de curso na
+        PUC Minas (2021–2023), em temas como PLN, redes neurais convolucionais
+        e transformers.
       </p>
     </section>
 
@@ -98,31 +128,32 @@ const subjects = [
     max-width: 700px;
     font-size: 1.25rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
   }
 
   .subjects {
     display: grid;
     grid-template-columns: 180px 1fr;
-    border-top: 1px solid #ccc;
-    border-bottom: 1px solid #ccc;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   .section-title {
     padding-top: 35px;
-    color: #777;
+    color: var(--subtle);
   }
 
   .subject-list {
-    border-left: 1px solid #ccc;
+    border-left: 1px solid var(--line);
   }
 
   .subject {
     display: grid;
-    grid-template-columns: 60px 1fr;
-    align-items: center;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    align-items: baseline;
     padding: 25px 0 25px 40px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--line);
   }
 
   .subject:last-child {
@@ -130,13 +161,20 @@ const subjects = [
   }
 
   .subject span {
-    color: #777;
+    color: var(--subtle);
     font-size: 0.8rem;
+  }
+
+  .place {
+    margin: 8px 0 0;
+    color: var(--subtle);
+    font-size: 0.95rem;
   }
 
   .subject h2 {
     margin: 0;
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
     letter-spacing: -0.04em;
   }
 
@@ -152,11 +190,16 @@ const subjects = [
     letter-spacing: -0.06em;
   }
 
-  .education p:last-child {
+  .education p.note {
+    font-size: 1rem;
+    color: var(--subtle);
+  }
+
+  .education p:not(.eyebrow) {
     max-width: 700px;
     font-size: 1.15rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
   }
 
   @media (max-width: 700px) {
@@ -174,7 +217,7 @@ const subjects = [
 
     .subject-list {
       border-left: none;
-      border-top: 1px solid #ccc;
+      border-top: 1px solid var(--line);
     }
 
     .subject {

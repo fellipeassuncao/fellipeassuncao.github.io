@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+  # Republica todo dia para trazer os vídeos novos do YouTube (06:17 em Brasília).
+  schedule:
+    - cron: "17 9 * * *"
+
   workflow_dispatch:
 
 permissions:

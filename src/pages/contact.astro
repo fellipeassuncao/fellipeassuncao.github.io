@@ -1,48 +1,65 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile, academicLinks, socialLinks } from "../data/profile";
+
+const groups = [
+  { id: "academicos", title: "Perfis acadêmicos", links: academicLinks },
+  { id: "redes", title: "Redes e código", links: socialLinks },
+];
 ---
 
 <BaseLayout
-  title="Contact — Felipe Assunção"
+  title="Contato — Felipe Assunção"
   description="Entre em contato com Felipe Assunção."
 >
   <section class="contact-page">
 
-    <p class="eyebrow">04 / Contact</p>
+    <p class="eyebrow">Contato</p>
 
     <h1>
-      Let's<br />
-      talk.
+      Vamos<br />
+      conversar.
     </h1>
 
     <p class="intro">
-      Tem um projeto, pesquisa, colaboração ou simplesmente quer conversar
-      sobre tecnologia, inteligência artificial e conhecimento?
+      Estou aberto a colaborações em projetos de recuperação da informação,
+      organização do conhecimento, dados abertos em saúde, inteligencia artificial e educação,
+      além de convites para palestras, cursos e bancas.
     </p>
 
-    <div class="links">
-
-      <a href="https://github.com/fellipeassuncao">
-        <span>GitHub</span>
-        <strong>↗</strong>
-      </a>
-
-      <a href="https://www.linkedin.com/">
-        <span>LinkedIn</span>
-        <strong>↗</strong>
-      </a>
-
-      <a href="https://orcid.org/">
-        <span>ORCID</span>
-        <strong>↗</strong>
-      </a>
-
-      <a href="https://scholar.google.com/citations?user=EypR1rYAAAAJ&hl=pt-BR">
-        <span>Google Scholar</span>
-        <strong>↗</strong>
-      </a>
-
+    <div class="actions">
+      {profile.email && (
+        <a class="btn" href={`mailto:${profile.email}`}>Enviar e-mail</a>
+      )}
+      <a class="btn btn-outline" href={profile.cv.pt} download>Baixar currículo (PDF)</a>
     </div>
+
+    {profile.email && (
+      <div class="links">
+        <a href={`mailto:${profile.email}`}>
+          <span>E-mail · {profile.email}</span>
+          <strong aria-hidden="true">→</strong>
+        </a>
+      </div>
+    )}
+
+    {groups.map((group) => (
+      <section class="group" aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.title}</h2>
+        <div class="links">
+          {group.links.map((link) => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              <span>
+                {link.label}
+                {link.handle && <span class="handle"> · {link.handle}</span>}
+                <span class="sr-only"> (abre em nova aba)</span>
+              </span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
 
   </section>
 </BaseLayout>
@@ -62,7 +79,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   h1 {
     margin: 25px 0 40px;
-    font-size: clamp(5rem, 13vw, 11rem);
+    font-size: clamp(4rem, 12vw, 10rem);
     line-height: 0.8;
     letter-spacing: -0.08em;
   }
@@ -71,13 +88,37 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     max-width: 650px;
     font-size: 1.25rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
     margin-bottom: 70px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: -30px 0 70px;
+  }
+
+  .group {
+    margin-top: 56px;
+  }
+
+  .group h2 {
+    margin: 0 0 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .handle {
+    color: var(--subtle);
   }
 
   .links {
     max-width: 850px;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line);
   }
 
   .links a {
@@ -85,13 +126,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     justify-content: space-between;
     align-items: center;
     padding: 25px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line);
     text-decoration: none;
     font-size: 1.3rem;
   }
 
   .links a:hover {
-    padding-left: 10px;
+    color: var(--accent);
+  }
+
+  .links a:hover strong {
+    transform: translate(3px, -3px);
+  }
+
+  .links strong {
+    transition: transform 0.15s ease;
   }
 
   .links strong {

@@ -1,39 +1,140 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile, education, experience, awards, exhibitions } from "../data/profile";
 ---
 
 <BaseLayout
   title="Sobre — Felipe Assunção"
-  description="Sobre Felipe Assunção, Machine Learning Engineer, pesquisador e professor."
+  description="Formação, atuação profissional e trajetória de Felipe Assunção, pesquisador em Inteligência Artificial e Ciência da Informação."
 >
   <section class="page">
-    <p class="eyebrow">About</p>
+    <p class="eyebrow">Sobre</p>
 
-    <h1>Construindo sistemas.<br />Investigando conhecimento.</h1>
+    <h1>Construir sistemas.<br />Investigar conhecimento.</h1>
+
+    <div class="intro-grid">
+    <figure class="portrait">
+      <picture>
+        <source srcset={`${profile.photo.small} 480w, ${profile.photo.src} 640w`} sizes="(max-width: 700px) 70vw, 360px" type="image/webp" />
+        <img
+          src={profile.photo.fallback}
+          width={profile.photo.width}
+          height={profile.photo.height}
+          alt={profile.photo.alt}
+          loading="eager"
+          decoding="async"
+        />
+      </picture>
+    </figure>
 
     <div class="content">
       <p>
-        Sou Felipe Assunção, professor e engenheiro de Machine Learning,
-        interessado na interseção entre inteligência artificial, ciência,
-        tecnologia e conhecimento.
+        Sou {profile.fullName}, mestre em Informática com ênfase em Visão
+        Computacional pela PUC Minas, com especializações em Gestão Estratégica
+        da Informação (UFMG) e em Transformação Digital e Liderança (Conquer).
       </p>
 
       <p>
-        Meu trabalho envolve desenvolvimento de sistemas, recuperação de
-        informação, processamento de linguagem natural, ciência aberta e
-        aplicações de inteligência artificial.
+        Pesquiso IA generativa, Processamento de Linguagem Natural, indexação
+        semântica, organização do conhecimento e ciência aberta, com foco em
+        ampliar o acesso à informação científica por meio de tesauros
+        especializados e modelos de linguagem. Também estudo a IA na educação
+        e na comunicação científica.
       </p>
+
+      <p>
+        Sou técnico-administrativo da UFMG desde 2009 e, desde 2013, Gestor
+        Administrativo do Laboratório Multiusuário de Computação Científica
+        (LCC/CENAPAD/UFMG). Também sou fotógrafo e adoro representar o mundo
+        através do meu olhar e da organização do conhecimento.
+      </p>
+
+      <div class="actions">
+        <a class="btn" href={profile.cv.pt} download>
+          Baixar currículo (PDF)
+        </a>
+        <a class="btn btn-outline" href={profile.cv.en} download hreflang="en">
+          <span lang="en">CV in English (PDF)</span>
+        </a>
+      </div>
+
+      <p class="alt-lang">
+        <a class="text-link" href="/en" hreflang="en" lang="en">Read this page in English</a>
+      </p>
+    </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Formação</div>
+    <div class="items">
+      {education.map((item) => (
+        <article>
+          <span class="period">{item.period}</span>
+          <div>
+            <h2>{item.degree}</h2>
+            <p class="meta">{item.institution}</p>
+            {item.detail && <p>{item.detail}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Atuação</div>
+    <div class="items">
+      {experience.map((item) => (
+        <article>
+          <span class="period">{item.period}</span>
+          <div>
+            <h2>{item.role}</h2>
+            <p class="meta">{item.institution}</p>
+            {item.detail && <p>{item.detail}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Prêmios</div>
+    <div class="items">
+      {awards.map((item) => (
+        <article>
+          <span class="period">{item.year}</span>
+          <div>
+            <h2>{item.title}</h2>
+            <p class="meta">{item.detail}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Fotografia</div>
+    <div class="items">
+      {exhibitions.map((item) => (
+        <article>
+          <span class="period">{item.year}</span>
+          <div>
+            <h2>{item.title}</h2>
+            <p class="meta">Exposição coletiva · {item.place}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .page {
-    min-height: 75vh;
-    padding: 140px 0;
+    padding: 140px 0 100px;
   }
 
-  .eyebrow {
+  .eyebrow,
+  .label {
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -48,13 +149,139 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     letter-spacing: -0.07em;
   }
 
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .portrait {
+    margin: 0;
+  }
+
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: #4a4a4a;
+  }
+
   .content {
-    max-width: 700px;
+    max-width: 720px;
+  }
+
+  .content p:first-child {
+    margin-top: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .content .alt-lang {
+    font-size: 1rem;
+    margin-top: 24px;
   }
 
   .content p {
     font-size: 1.2rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-top: 1px solid var(--line);
+  }
+
+  .block:last-child {
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 100px;
+  }
+
+  .label {
+    padding-top: 35px;
+    color: var(--subtle);
+  }
+
+  .items {
+    border-left: 1px solid var(--line);
+  }
+
+  .items article {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+    padding: 30px 0 30px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .items article:last-child {
+    border-bottom: none;
+  }
+
+  .period {
+    color: var(--subtle);
+    font-size: 0.85rem;
+    padding-top: 6px;
+  }
+
+  .items h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .items p {
+    max-width: 680px;
+    margin: 8px 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .items .meta {
+    color: var(--subtle);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 700px) {
+    .page {
+      padding-top: 80px;
+    }
+
+    .intro-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .portrait {
+      max-width: 280px;
+    }
+
+    .block {
+      grid-template-columns: 1fr;
+    }
+
+    .label {
+      padding: 25px 0;
+    }
+
+    .items {
+      border-left: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .items article {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding-left: 0;
+    }
   }
 </style>

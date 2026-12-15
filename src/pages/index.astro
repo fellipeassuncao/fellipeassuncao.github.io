@@ -1,82 +1,70 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+import { publications } from "../data/publications";
+import { news } from "../data/news";
 
 const featuredProjects = [
   {
     number: "01",
-    title: "Semantic Search",
+    title: "Expansor de Buscas",
     description:
-      "Sistema experimental de recuperação de informação científica combinando busca lexical, embeddings e reranking.",
-    category: "AI / Information Retrieval",
-    link: "/projects",
+      "Expansão multilíngue de consultas científicas com tesauros (DeCS/MeSH, AGROVOC, UNESCO) e modelos de linguagem. Desenvolvido no DATALAB da UFRGS.",
+    category: "IA / Recuperação da Informação",
+    link: "/projects/expansor-de-buscas",
   },
   {
     number: "02",
-    title: "Scientific Metadata",
+    title: "Enriquecimento semântico de metadados",
     description:
-      "Pesquisa sobre integração e enriquecimento semântico de metadados científicos em ecossistemas de Ciência Aberta.",
-    category: "Open Science / Metadata",
+      "Vinculação de metadados da SciELO a vocabulários controlados para melhorar a recuperação da informação científica em Ciências da Saúde.",
+    category: "Ciência Aberta / Organização do Conhecimento",
     link: "/research",
   },
   {
     number: "03",
-    title: "SciELO RAG",
+    title: "Busca híbrida e RAG científico",
     description:
-      "Exploração de RAG e modelos de linguagem para descoberta e recuperação de conhecimento científico.",
-    category: "Generative AI / RAG",
+      "Comparação entre busca lexical, busca semântica com embeddings e busca enriquecida por vocabulário, com IA generativa apoiando a descoberta.",
+    category: "IA Generativa / RAG",
     link: "/projects",
   },
 ];
 
-const publications = [
-  {
-    year: 2026,
-    title:
-      "A INTELIGÊNCIA ARTIFICIAL GENERATIVA DA EDUCAÇÃO SUPERIOR A DISTÂNCIA: DESAFIOS ÉTICOS NA PRODUÇÃO DE CONTEÚDO",
-  },
-  {
-    year: 2025,
-    title:
-      "Inteligência artificial e a indexação de imagens com o Método Iconográfico de Panofsky",
-  },
-  {
-    year: 2025,
-    title:
-      "Use of Generative Artificial Intelligence and Ontologies for Thematic Indexing of Images: A Panofskian Iconographic Approach",
-  },
-];
+const selected = publications.filter((publication) => publication.featured);
+const latestNews = news.slice(0, 3);
 ---
 
 <BaseLayout
-  title="Felipe Assunção — AI, Research & Technology"
-  description="Felipe Assunção — Machine Learning, inteligência artificial, ciência da informação, pesquisa e educação."
+  title="Felipe Assunção — IA, Ciência da Informação e Educação"
+  description={profile.summary}
 >
 
-  <!-- HERO -->
   <section class="hero">
 
     <div class="hero-meta">
-      <span>AI / RESEARCH / EDUCATION</span>
-      <span>BELO HORIZONTE · BRAZIL</span>
+      <span>IA / CIÊNCIA DA INFORMAÇÃO / EDUCAÇÃO</span>
+      <span>{profile.location.toUpperCase()}</span>
     </div>
 
     <h1>
-      I build<br />
-      <span>systems for</span><br />
-      knowledge.
+      Organizar<br />
+      <span>conhecimento</span><br />
+      com IA.
     </h1>
 
     <div class="hero-bottom">
 
       <p>
-        Felipe Assunção is a researcher, educator and technology professional
-        working at the intersection of artificial intelligence, information
-        retrieval and knowledge organization.
+        Sou Felipe Assunção, mestre em Informática pela PUC Minas e pesquisador
+        em Inteligência Artificial e Ciência da Informação. Trabalho com
+        recuperação da informação científica, organização do conhecimento e
+        IA na educação, no DATALAB/UFRGS e no grupo NEEDED/UFMG.
       </p>
 
-      <a class="hero-link" href="/projects">
-        Explore my work
-        <span>↗</span>
+      <a class="btn hero-link" href="/projects">
+        Ver projetos
+        <span aria-hidden="true">→</span>
       </a>
 
     </div>
@@ -84,43 +72,56 @@ const publications = [
   </section>
 
 
-  <!-- INTRO -->
   <section class="intro-section">
 
     <div class="section-number">
-      00 / About
+      00 / Sobre
     </div>
 
     <div class="intro-content">
 
       <p class="large-text">
-        I am interested in how technology can help people
-        <em>discover, organize and understand knowledge.</em>
+        A IA é a ferramenta.{" "}
+        <em>O critério é humano.</em>
       </p>
 
       <p>
-        My work connects software engineering, machine learning and
-        information science. I develop experimental systems while researching
-        new approaches to scientific information discovery.
+        Meu trabalho une engenharia de software, aprendizado de máquina e
+        Ciência da Informação. Construo protótipos que combinam vocabulários
+        controlados, ontologias e modelos de linguagem para que pessoas
+        encontrem, organizem e entendam melhor o conhecimento científico.
       </p>
 
       <a href="/about" class="text-link">
-        More about me ↗
+        Mais sobre mim
       </a>
 
     </div>
 
+    <figure class="intro-photo">
+      <picture>
+        <source srcset={`${profile.photo.small} 480w, ${profile.photo.src} 640w`} sizes="(max-width: 700px) 60vw, 280px" type="image/webp" />
+        <img
+          src={profile.photo.fallback}
+          width={profile.photo.width}
+          height={profile.photo.height}
+          alt={profile.photo.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </figure>
+
   </section>
 
 
-  <!-- FEATURED PROJECTS -->
   <section class="projects-section">
 
     <div class="section-header">
-      <span>01 / Selected Projects</span>
+      <span>01 / Projetos</span>
 
-      <a href="/projects">
-        View all projects ↗
+      <a href="/projects" class="text-link">
+        Todos os projetos
       </a>
     </div>
 
@@ -148,7 +149,7 @@ const publications = [
 
             </div>
 
-            <span class="project-arrow">
+            <span class="project-arrow" aria-hidden="true">
               ↗
             </span>
 
@@ -161,17 +162,16 @@ const publications = [
   </section>
 
 
-  <!-- RESEARCH -->
   <section class="research-section">
 
     <div class="section-number">
-      02 / Research
+      02 / Pesquisa
     </div>
 
     <div class="research-content">
 
       <span class="small-label">
-        CURRENT RESEARCH
+        PESQUISA ATUAL
       </span>
 
       <h2>
@@ -181,13 +181,13 @@ const publications = [
       </h2>
 
       <p>
-        Investigation of hybrid architectures for indexing and ranking
-        scientific literature using open metadata, semantic representations,
-        embeddings and artificial intelligence.
+        Como os Sistemas de Organização do Conhecimento, como o DeCS/MeSH,
+        podem enriquecer metadados científicos e tornar a busca mais precisa,
+        multilíngue e reprodutível.
       </p>
 
       <a href="/research" class="text-link">
-        Explore research ↗
+        Conhecer a pesquisa
       </a>
 
     </div>
@@ -195,15 +195,14 @@ const publications = [
   </section>
 
 
-  <!-- PUBLICATIONS -->
   <section class="publications-section">
 
     <div class="section-header">
 
-      <span>03 / Publications</span>
+      <span>03 / Publicações selecionadas</span>
 
-      <a href="/publications">
-        All publications ↗
+      <a href="/publications" class="text-link">
+        Todas as publicações
       </a>
 
     </div>
@@ -211,18 +210,19 @@ const publications = [
     <div class="publication-list">
 
       {
-        publications.map((publication) => (
-          <a href="/publications" class="publication-card">
+        selected.map((publication) => (
+          <a href={publication.url ?? "/publications"} class="publication-card" target={publication.url ? "_blank" : undefined} rel={publication.url ? "noopener noreferrer" : undefined}>
 
             <span class="publication-year">
               {publication.year}
             </span>
 
-            <h2>
-              {publication.title}
-            </h2>
+            <div>
+              <h2 translate="no">{publication.title}</h2>
+              <p class="publication-venue">{publication.type} · <span translate="no">{publication.venue}</span></p>
+            </div>
 
-            <span class="publication-arrow">
+            <span class="publication-arrow" aria-hidden="true">
               ↗
             </span>
 
@@ -235,28 +235,46 @@ const publications = [
   </section>
 
 
-  <!-- TEACHING -->
+  <section class="news-section">
+
+    <div class="section-header">
+      <span>04 / Notícias</span>
+      <a href="/news" class="text-link">Todas as notícias</a>
+    </div>
+
+    <ul class="news-list">
+      {latestNews.map((item) => (
+        <li>
+          <span class="news-year">{item.year}</span>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+
+  </section>
+
+
   <section class="teaching-section">
 
     <div class="section-number">
-      04 / Teaching
+      05 / Docência
     </div>
 
     <div class="teaching-content">
 
       <h2>
-        Teaching<br />
-        technology.
+        Ensinar<br />
+        tecnologia.
       </h2>
 
       <p>
-        I teach programming, artificial intelligence, machine learning and
-        computational thinking, connecting theoretical foundations with
-        practical experimentation.
+        Lecionei Redes Neurais Convolucionais e Processamento de Linguagem
+        Natural no IGTI, criei o curso Python do Zero na Mentorama e ministro
+        cursos de IA na Educação para professores na UFMG.
       </p>
 
       <a href="/teaching" class="text-link">
-        Teaching ↗
+        Ver docência
       </a>
 
     </div>
@@ -264,20 +282,20 @@ const publications = [
   </section>
 
 
-  <!-- CONTACT -->
   <section class="contact-section">
 
     <p class="small-label">
-      HAVE AN IDEA?
+      PESQUISA, PARCERIA OU AULA?
     </p>
 
     <h2>
-      Let's build<br />
-      something.
+      Vamos<br />
+      conversar.
     </h2>
 
-    <a href="/contact" class="contact-link">
-      Get in touch ↗
+    <a href="/contact" class="btn">
+      Entrar em contato
+      <span aria-hidden="true">→</span>
     </a>
 
   </section>
@@ -316,7 +334,7 @@ const publications = [
   }
 
   .hero h1 span {
-    color: #777;
+    color: var(--subtle);
   }
 
   .hero-bottom {
@@ -331,25 +349,11 @@ const publications = [
     margin: 0;
     font-size: 1rem;
     line-height: 1.7;
-    color: #555;
-  }
-
-  .hero-link,
-  .text-link,
-  .contact-link {
-    color: inherit;
-    text-decoration: none;
-    font-weight: 600;
+    color: var(--muted);
   }
 
   .hero-link {
     justify-self: end;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 6px;
-  }
-
-  .hero-link span {
-    margin-left: 25px;
   }
 
 
@@ -357,14 +361,16 @@ const publications = [
 
   .intro-section {
     display: grid;
-    grid-template-columns: 180px 1fr;
+    grid-template-columns: 180px 1fr 280px;
+    gap: 40px;
+    align-items: start;
     padding: 150px 0;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line);
   }
 
   .section-number {
     justify-content: flex-start;
-    color: #777;
+    color: var(--subtle);
   }
 
   .intro-content {
@@ -380,17 +386,64 @@ const publications = [
 
   .large-text em {
     font-style: normal;
-    color: #777;
+    color: var(--subtle);
   }
 
   .intro-content p:not(.large-text) {
     max-width: 650px;
     font-size: 1.15rem;
     line-height: 1.75;
-    color: #555;
+    color: var(--muted);
     margin-bottom: 35px;
   }
 
+
+  .intro-photo {
+    margin: 0;
+  }
+
+  .intro-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: #4a4a4a;
+  }
+
+  /* NEWS */
+
+  .news-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .news-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news-list li {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 30px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .news-year {
+    color: var(--subtle);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .news-list p {
+    max-width: 760px;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
 
   /* PROJECTS */
 
@@ -400,16 +453,15 @@ const publications = [
 
   .section-header {
     padding-bottom: 25px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line);
   }
 
   .section-header a {
-    color: inherit;
-    text-decoration: none;
+    letter-spacing: 0.08em;
   }
 
   .project-list {
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line);
   }
 
   .project-card {
@@ -419,20 +471,31 @@ const publications = [
     padding: 45px 0;
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid #ddd;
-    transition: padding 0.25s ease;
+    border-bottom: 1px solid var(--line);
   }
 
   .project-card:last-child {
     border-bottom: none;
   }
 
-  .project-card:hover {
-    padding-left: 15px;
+  .project-card:hover h2,
+  .publication-card:hover h2 {
+    color: var(--accent);
+  }
+
+  .project-card:hover .project-arrow,
+  .publication-card:hover .publication-arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+  }
+
+  .project-arrow,
+  .publication-arrow {
+    transition: transform 0.15s ease;
   }
 
   .project-number {
-    color: #777;
+    color: var(--subtle);
     font-size: 0.8rem;
   }
 
@@ -441,7 +504,7 @@ const publications = [
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #777;
+    color: var(--subtle);
   }
 
   .project-info h2 {
@@ -454,7 +517,7 @@ const publications = [
   .project-info p {
     max-width: 650px;
     margin: 0;
-    color: #555;
+    color: var(--muted);
     line-height: 1.6;
   }
 
@@ -469,7 +532,7 @@ const publications = [
     display: grid;
     grid-template-columns: 180px 1fr;
     padding: 150px 0;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line);
   }
 
   .research-content {
@@ -478,7 +541,7 @@ const publications = [
 
   .small-label {
     justify-content: flex-start;
-    color: #777;
+    color: var(--subtle);
   }
 
   .research-content h2 {
@@ -493,7 +556,7 @@ const publications = [
     margin-bottom: 35px;
     font-size: 1.15rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
   }
 
 
@@ -504,7 +567,7 @@ const publications = [
   }
 
   .publication-list {
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line);
   }
 
   .publication-card {
@@ -514,7 +577,7 @@ const publications = [
     padding: 35px 0;
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--line);
   }
 
   .publication-card:last-child {
@@ -522,8 +585,15 @@ const publications = [
   }
 
   .publication-year {
-    color: #777;
+    color: var(--subtle);
     font-size: 0.8rem;
+  }
+
+  .publication-venue {
+    margin: 12px 0 0;
+    color: var(--subtle);
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
   .publication-card h2 {
@@ -541,7 +611,7 @@ const publications = [
     display: grid;
     grid-template-columns: 180px 1fr;
     padding: 150px 0;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line);
   }
 
   .teaching-content {
@@ -559,7 +629,7 @@ const publications = [
     max-width: 650px;
     font-size: 1.15rem;
     line-height: 1.7;
-    color: #555;
+    color: var(--muted);
     margin-bottom: 35px;
   }
 
@@ -568,7 +638,7 @@ const publications = [
 
   .contact-section {
     padding: 180px 0 140px;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line);
   }
 
   .contact-section h2 {
@@ -578,11 +648,7 @@ const publications = [
     letter-spacing: -0.08em;
   }
 
-  .contact-link {
-    font-size: 1.1rem;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 7px;
-  }
+
 
 
   /* MOBILE */
@@ -610,6 +676,15 @@ const publications = [
 
     .hero-link {
       justify-self: start;
+    }
+
+    .news-list li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .intro-photo {
+      max-width: 220px;
     }
 
     .intro-section,
