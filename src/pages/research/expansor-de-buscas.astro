@@ -1,0 +1,172 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { repos } from "../../data/media";
+
+const repo = repos.find((r) => r.project === "Expansor de Buscas");
+
+const steps = [
+  { title: "Consulta original", text: "O pesquisador informa um ou mais termos da sua estratégia de busca." },
+  { title: "Vocabulários controlados", text: "A ferramenta consulta tesauros especializados e encontra traduções e termos relacionados." },
+  { title: "Expansão com IA (opcional)", text: "Um modelo de linguagem sugere sinônimos e termos que não estão no tesauro selecionado." },
+  { title: "Consulta expandida", text: "Os termos são organizados numa estratégia de busca mais abrangente, que o pesquisador revisa e decide o que usar." },
+];
+
+const thesauri = ["DeCS/MeSH", "AGROVOC", "Tesauro da UNESCO", "Tesauro da NASA", "Multidisciplinar"];
+const technologies = ["Modelos de linguagem (LLMs)", "OpenAI API", "Busca multilíngue", "APIs de tesauros"];
+---
+
+<BaseLayout
+  title="Expansor de Buscas"
+  description="Expansor de Buscas: ferramenta de expansão multilíngue de consultas científicas com tesauros (DeCS/MeSH, AGROVOC) e modelos de linguagem, desenvolvida no DATALAB/UFRGS."
+>
+  <div class="page">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="/research">Pesquisa</a> <span aria-hidden="true">/</span> <span aria-current="page">Expansor de Buscas</span>
+    </nav>
+
+    <header class="page-header">
+      <p class="kicker">Ferramenta · 2025 · DATALAB/UFRGS</p>
+      <h1>Expansor de Buscas</h1>
+      <p class="lede">
+        Expansão multilíngue de consultas, assistida por IA, para a
+        recuperação da informação científica.
+      </p>
+      <div class="actions">
+        <a class="btn" href="https://www.infoxzone.com.br/datalab/expansordebuscas/" target="_blank" rel="noopener noreferrer">
+          Acessar a ferramenta<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+        <a class="btn btn-outline" href="https://isko.org.br/ojs/index.php/iskobrasil/article/view/82" target="_blank" rel="noopener noreferrer">
+          Ler o artigo<span class="sr-only"> na Revista ISKO Brasil (abre em nova aba)</span>
+        </a>
+        {repo && (
+          <a class="btn btn-outline" href={`https://github.com/${repo.repo}`} target="_blank" rel="noopener noreferrer">
+            Código<span class="sr-only"> no GitHub (abre em nova aba)</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="problema">
+      <h2 id="problema">O problema</h2>
+      <div class="prose">
+        <p>
+          A literatura científica está espalhada por idiomas, disciplinas e
+          terminologias diferentes. Um pesquisador pode conhecer o conceito que
+          procura sem conhecer todos os termos usados para descrevê-lo nas bases
+          de dados.
+        </p>
+        <p>
+          Isso pesa especialmente na construção de estratégias de busca para
+          revisões sistemáticas e de escopo, em que consultas abrangentes e
+          reprodutíveis são essenciais.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="abordagem">
+      <h2 id="abordagem">Abordagem</h2>
+      <div>
+        <p class="prose-intro">
+          A abordagem é híbrida: a terminologia estruturada dá o fundamento
+          semântico, e a IA generativa acrescenta variação linguística.
+        </p>
+        <ol class="steps">
+          {steps.map((step) => (
+            <li>
+              <p class="entry-title">{step.title}</p>
+              <p class="entry-desc">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="fontes">
+      <h2 id="fontes">Fontes e tecnologia</h2>
+      <div>
+        <p class="entry-meta first">Tesauros</p>
+        <ul class="tags">{thesauri.map((t) => <li>{t}</li>)}</ul>
+        <p class="entry-meta first spaced">Tecnologia</p>
+        <ul class="tags">{technologies.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="publicacao">
+      <h2 id="publicacao">Publicação</h2>
+      <div class="prose">
+        <p>
+          MONTEIRO, J. H. V.; MONTEIRO, M. E. V.; WENDT, L. G.; SEHN, A. P.;
+          <strong>ASSUNÇÃO, F. M.</strong>; KREBS, L. M.; SILVA, F. C. C.
+          <span translate="no">Utilizando inteligência artificial e tesauros multilíngues para a
+          construção de uma ferramenta de tradução de termos científicos</span>.
+          <em>VIII Encontro da ISKO Brasil</em>, Porto Alegre, 2025.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .crumbs {
+    margin-bottom: 28px;
+    font-size: 0.9rem;
+    color: var(--subtle);
+  }
+
+  .prose-intro {
+    max-width: var(--measure);
+    margin: 0 0 20px;
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    position: relative;
+    padding: 14px 0 14px 48px;
+    border-top: 1px solid var(--line);
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .steps .entry-desc {
+    margin-top: 4px;
+  }
+
+  .entry-meta.first {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .entry-meta.spaced {
+    margin-top: 24px;
+  }
+
+  .tags {
+    margin-top: 10px;
+  }
+</style>

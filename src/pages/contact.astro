@@ -9,141 +9,75 @@ const groups = [
 ---
 
 <BaseLayout
-  title="Contato — Felipe Assunção"
-  description="Entre em contato com Felipe Assunção."
+  title="Contato"
+  description="Contato de Felipe Moreira de Assunção para colaborações em pesquisa, palestras, cursos e bancas."
 >
-  <section class="contact-page">
-
-    <p class="eyebrow">Contato</p>
-
-    <h1>
-      Vamos<br />
-      conversar.
-    </h1>
-
-    <p class="intro">
-      Estou aberto a colaborações em projetos de recuperação da informação,
-      organização do conhecimento, dados abertos em saúde, inteligencia artificial e educação,
-      além de convites para palestras, cursos e bancas.
-    </p>
-
-    <div class="actions">
-      {profile.email && (
-        <a class="btn" href={`mailto:${profile.email}`}>Enviar e-mail</a>
-      )}
-      <a class="btn btn-outline" href={profile.cv.pt} download>Baixar currículo (PDF)</a>
-    </div>
+  <div class="page">
+    <header class="page-header">
+      <p class="kicker">Contato</p>
+      <h1>Contato</h1>
+      <p class="lede">
+        Estou aberto a colaborações em recuperação da informação científica,
+        organização do conhecimento, dados abertos em saúde e IA na educação,
+        além de convites para palestras, cursos e bancas.
+      </p>
+      <div class="actions">
+        {profile.email && <a class="btn" href={`mailto:${profile.email}`}>Enviar e-mail</a>}
+        <a class="btn btn-outline" href="/about#cv">Ver currículo</a>
+      </div>
+    </header>
 
     {profile.email && (
-      <div class="links">
-        <a href={`mailto:${profile.email}`}>
-          <span>E-mail · {profile.email}</span>
-          <strong aria-hidden="true">→</strong>
-        </a>
-      </div>
+      <section class="section" aria-labelledby="email">
+        <h2 id="email">E-mail</h2>
+        <p class="entry-desc first"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      </section>
     )}
 
     {groups.map((group) => (
-      <section class="group" aria-labelledby={group.id}>
+      <section class="section" aria-labelledby={group.id}>
         <h2 id={group.id}>{group.title}</h2>
-        <div class="links">
+        <ul class="link-list">
           {group.links.map((link) => (
-            <a href={link.url} target="_blank" rel="noopener noreferrer">
-              <span>
-                {link.label}
-                {link.handle && <span class="handle"> · {link.handle}</span>}
-                <span class="sr-only"> (abre em nova aba)</span>
-              </span>
-              <strong aria-hidden="true">↗</strong>
-            </a>
+            <li>
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label}<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+              {link.handle && <span class="handle" translate="no">{link.handle}</span>}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     ))}
-
-  </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .contact-page {
-    min-height: 75vh;
-    padding: 120px 0;
+  .entry-desc.first {
+    margin-top: 0;
+    font-size: 1.08rem;
   }
 
-  .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .link-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 6px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  h1 {
-    margin: 25px 0 40px;
-    font-size: clamp(4rem, 12vw, 10rem);
-    line-height: 0.8;
-    letter-spacing: -0.08em;
-  }
-
-  .intro {
-    max-width: 650px;
-    font-size: 1.25rem;
-    line-height: 1.7;
-    color: var(--muted);
-    margin-bottom: 70px;
-  }
-
-  .actions {
+  .link-list li {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin: -30px 0 70px;
-  }
-
-  .group {
-    margin-top: 56px;
-  }
-
-  .group h2 {
-    margin: 0 0 14px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--subtle);
+    align-items: baseline;
+    gap: 0 8px;
+    padding: 8px 0;
+    font-size: 1.05rem;
   }
 
   .handle {
+    font-size: 0.9rem;
     color: var(--subtle);
-  }
-
-  .links {
-    max-width: 850px;
-    border-top: 1px solid var(--line);
-  }
-
-  .links a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-    font-size: 1.3rem;
-  }
-
-  .links a:hover {
-    color: var(--accent);
-  }
-
-  .links a:hover strong {
-    transform: translate(3px, -3px);
-  }
-
-  .links strong {
-    transition: transform 0.15s ease;
-  }
-
-  .links strong {
-    font-weight: 400;
   }
 </style>

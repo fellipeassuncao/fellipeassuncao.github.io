@@ -6,16 +6,20 @@ Feito com [Astro](https://astro.build) e publicado no GitHub Pages a cada push n
 
 ## Como atualizar
 
-- **Dados pessoais, formação, atuação, links:** `src/data/profile.ts`
-- **Publicações:** `src/data/publications.ts` (marque `featured: true` para aparecer na página inicial; o BibTeX é gerado automaticamente)
-- **Notícias, palestras e eventos:** `src/data/news.ts` (as 3 primeiras notícias aparecem na página inicial)
-- **YouTube automático:** preencha `youtube.handle` (ou `channelId`) em `src/data/profile.ts`. Os últimos vídeos entram sozinhos; o site é republicado todo dia às 06:17 (Brasília) para buscar vídeos novos.
-- **Vídeos em destaque e repositórios ligados aos projetos:** `src/data/media.ts` (instruções no topo do arquivo)
-- **Foto:** `public/images/` · **Currículos em PDF:** `public/cv/` (substitua os arquivos mantendo os nomes)
-- **Página em inglês:** `src/pages/en/index.astro` (texto revisado, não usa tradução automática)
-- **Páginas:** `src/pages/`
+Cada informação fica em um único arquivo de dados em `src/data/`:
 
-A fonte dos dados é o Currículo Lattes. Ao atualizar o Lattes, atualize os dois arquivos acima.
+- **Pesquisa atual, resultados, grupos e outras linhas:** `research.ts` (o título da pesquisa atual muda no site todo a partir daqui)
+- **Publicações:** `publications.ts` (`featured: true` coloca na página inicial; o BibTeX é gerado sozinho)
+- **Docência e cursos:** `teaching.ts` · **Palestras, eventos e novidades da página inicial:** `news.ts`
+- **Dados pessoais, formação, atuação, links, foto e currículos:** `profile.ts`
+- **YouTube automático:** campo `youtube` em `profile.ts`. Os últimos vídeos entram sozinhos; o site é republicado todo dia às 06:17 (Brasília).
+- **Vídeos em destaque e repositórios ligados aos projetos:** `media.ts`
+- **Estilo compartilhado (tipografia, seções, listas):** `src/styles/global.css`
+- **Currículos em PDF:** `public/cv/` (substitua mantendo os nomes) · **Foto:** `public/images/`
+
+Páginas: Início, Pesquisa (com o Expansor de Buscas), Publicações, Docência, Vídeos, Sobre (com o CV), Contato e a versão em inglês (`/en`). Os endereços antigos `/projects` e `/news` redirecionam automaticamente.
+
+Para buscadores: `sitemap.xml` (gerado por `src/pages/sitemap.xml.ts`) e `public/robots.txt`.
 
 ## Rodar localmente
 

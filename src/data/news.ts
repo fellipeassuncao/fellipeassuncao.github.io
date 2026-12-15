@@ -10,22 +10,12 @@ export interface NewsItem {
 export const news: NewsItem[] = [
   {
     year: 2026,
-    text: "Capítulo sobre IA generativa, ciência aberta e ensino superior publicado no livro Educação digital: caminhos para a transformação educacional (Editora UFMG), que também co-organizei.",
+    text: "Lançado pela Editora UFMG o livro Educação digital: caminhos para a transformação educacional, que co-organizei e no qual assino capítulo sobre IA generativa e ciência aberta.",
     url: "https://www.editoraufmg.com.br/#/pages/ebook/1152",
   },
   {
     year: 2026,
-    text: "Ministrei o curso Inteligência Artificial na Educação: ferramentas e estratégias para professores no Curso de Verão da DEDD/UFMG.",
-  },
-  {
-    year: 2025,
-    text: "Artigo sobre IA generativa, ontologias e indexação de imagens com a abordagem de Panofsky apresentado no ONTOBRAS 2025.",
-    url: "https://www.inf.ufrgs.br/ontobras/wp-content/uploads/2025/10/ONTOBRAS_2025_paper_20.pdf",
-  },
-  {
-    year: 2025,
-    text: "Dois trabalhos apresentados no VIII Encontro da ISKO Brasil, incluindo a ferramenta de tradução de termos científicos com tesauros multilíngues, destacada em notícia do Ibict.",
-    url: "https://www.gov.br/ibict/pt-br/central-de-conteudos/noticias/2025/julho/pesquisadores-do-ibict-apresentam-trabalhos-no-viii-encontro-isko-brasil",
+    text: "Curso Inteligência Artificial na Educação: ferramentas e estratégias para professores, no Curso de Verão da DEDD/UFMG.",
   },
   {
     year: 2025,

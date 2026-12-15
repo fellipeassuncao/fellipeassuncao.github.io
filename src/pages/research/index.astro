@@ -1,248 +1,123 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-
-const areas = [
-  {
-    title: "Organização do Conhecimento",
-    description:
-      "Tesauros, ontologias e vocabulários controlados (DeCS/MeSH, AGROVOC) aplicados à indexação semântica.",
-  },
-  {
-    title: "Recuperação da Informação",
-    description:
-      "Busca lexical, representação vetorial, embeddings, recuperação híbrida e expansão multilíngue de consultas.",
-  },
-  {
-    title: "Ciência Aberta",
-    description:
-      "Metadados científicos abertos, interoperabilidade e descoberta da produção científica na América Latina.",
-  },
-  {
-    title: "IA na Educação",
-    description:
-      "IA generativa na educação superior a distância, ética na produção de conteúdo e formação de professores.",
-  },
-];
-
-const groups = [
-  {
-    name: "DATALAB · UFRGS",
-    period: "2025 – atual",
-    description:
-      "Pesquisador bolsista em IA aplicada à indexação e recuperação de informação científica com tesauros da saúde (MeSH e DeCS).",
-  },
-  {
-    name: "NEEDED · UFMG",
-    period: "2024 – atual",
-    description:
-      "Pesquisador na linha Inteligência Artificial na Educação a Distância e Educação Digital, vinculada à DEDD/UFMG.",
-  },
-];
+import { currentResearch, outputs, groups, otherLines } from "../../data/research";
+import { repos } from "../../data/media";
 ---
 
 <BaseLayout
-  title="Pesquisa — Felipe Assunção"
-  description="Pesquisa em inteligência artificial, ciência da informação, recuperação de informação e ciência aberta."
+  title="Pesquisa"
+  description="Pesquisa de Felipe Moreira de Assunção: enriquecimento semântico de metadados científicos com sistemas de organização do conhecimento (DeCS/MeSH), recuperação da informação e IA na educação."
 >
-  <section class="research-page">
-
-    <header class="intro">
-      <p class="eyebrow">02 / Pesquisa</p>
-
-      <h1>
-        Investigar<br />
-        conhecimento.
-      </h1>
-
-      <p class="lead">
-        Minha pesquisa explora como inteligência artificial, metadados
-        científicos e modelos semânticos podem melhorar a descoberta,
-        organização e acesso ao conhecimento.
+  <div class="page">
+    <header class="page-header">
+      <p class="kicker">Pesquisa</p>
+      <h1>Organização do conhecimento para a recuperação da informação científica</h1>
+      <p class="lede">
+        Minha pesquisa une a Ciência da Informação e a Inteligência Artificial:
+        vocabulários controlados e ontologias dão o fundamento semântico, e os
+        modelos de linguagem dão flexibilidade. O critério continua humano.
       </p>
     </header>
 
-    <section class="research-focus">
-      <div class="section-label">
-        <span>Áreas</span>
+    <section class="section" aria-labelledby="atual">
+      <div>
+        <h2 id="atual">Pesquisa atual</h2>
+        <p class="section-note">{currentResearch.status}</p>
       </div>
-
-      <div class="areas">
-        {
-          areas.map((area, index) => (
-            <article>
-              <span class="index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <h2>{area.title}</h2>
-
-              <p>{area.description}</p>
-            </article>
-          ))
-        }
+      <div class="prose">
+        <h3 class="research-title">{currentResearch.title}</h3>
+        <p>{currentResearch.summary}</p>
+        {currentResearch.details.map((paragraph) => <p>{paragraph}</p>)}
+        <ul class="tags" aria-label="Palavras-chave">
+          {currentResearch.keywords.map((keyword) => <li>{keyword}</li>)}
+        </ul>
       </div>
     </section>
 
-    <section class="research-focus groups">
-      <div class="section-label">
-        <span>Grupos</span>
-      </div>
-
-      <div class="areas">
-        {
-          groups.map((group) => (
-            <article>
-              <span class="index">{group.period}</span>
-              <h2>{group.name}</h2>
-              <p>{group.description}</p>
-            </article>
-          ))
-        }
-      </div>
+    <section class="section" aria-labelledby="resultados">
+      <h2 id="resultados">Resultados</h2>
+      <ul class="entries">
+        {outputs.map((item) => {
+          const repo = repos.find((r) => r.project === item.title);
+          return (
+            <li>
+              <span class="when">{item.year}</span>
+              <div>
+                <p class="entry-meta first">{item.kind}</p>
+                <p class="entry-title" translate={item.external ? "no" : undefined}>{item.title}</p>
+                <p class="entry-desc">{item.description}</p>
+                <p class="entry-links">
+                  {item.href && (
+                    <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined}>
+                      {item.external ? "Ler o artigo" : "Ver o projeto"}
+                      {item.external && <span class="sr-only"> (abre em nova aba)</span>}
+                    </a>
+                  )}
+                  {repo && (
+                    <a href={`https://github.com/${repo.repo}`} target="_blank" rel="noopener noreferrer">
+                      Código no GitHub<span class="sr-only"> (abre em nova aba)</span>
+                    </a>
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
 
-    <section class="main-research">
-      <p class="eyebrow">Pesquisa em andamento</p>
-
-      <h2>
-        Ciência Aberta e<br />
-        Descoberta Semântica
-      </h2>
-
-      <p>
-        Investigo como Sistemas de Organização do Conhecimento podem enriquecer
-        semanticamente os metadados de artigos científicos e melhorar a
-        recuperação da informação. O ponto de partida são os metadados da
-        SciELO em Ciências da Saúde, vinculados aos conceitos multilíngues do
-        DeCS/MeSH.
-      </p>
-
-      <p>
-        O protótipo compara três estratégias de recuperação: busca lexical,
-        busca semântica com embeddings e busca enriquecida por vocabulário
-        controlado. Em paralelo, conduzo uma revisão de escopo sobre o tema,
-        seguindo as diretrizes JBI e PRISMA-ScR.
-      </p>
+    <section class="section" aria-labelledby="grupos">
+      <h2 id="grupos">Grupos de pesquisa</h2>
+      <ul class="entries">
+        {groups.map((group) => (
+          <li>
+            <span class="when">{group.period}</span>
+            <div>
+              <p class="entry-title"><span translate="no">{group.name}</span> · {group.institution}</p>
+              <p class="entry-meta">{group.role}</p>
+              <p class="entry-desc">{group.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
 
-  </section>
+    <section class="section" aria-labelledby="outras">
+      <h2 id="outras">Outras linhas e pesquisas anteriores</h2>
+      <ul class="entries">
+        {otherLines.map((line) => (
+          <li>
+            <span class="when">{line.period}</span>
+            <div>
+              <p class="entry-title">{line.title}</p>
+              <p class="entry-desc">{line.description}</p>
+              {line.href && (
+                <p class="entry-links">
+                  <a href={line.href} target={line.external ? "_blank" : undefined} rel={line.external ? "noopener noreferrer" : undefined}>
+                    {line.linkLabel}{line.external && <span class="sr-only"> (abre em nova aba)</span>}
+                  </a>
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .research-page {
-    padding: 120px 0 100px;
+  .research-title {
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+    line-height: 1.35;
   }
 
-  .intro {
-    max-width: 950px;
-    padding-bottom: 110px;
-  }
-
-  .eyebrow,
-  .section-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  h1 {
-    margin: 25px 0 40px;
-    font-size: clamp(4rem, 9vw, 8rem);
-    line-height: 0.88;
-    letter-spacing: -0.075em;
-  }
-
-  .lead {
-    max-width: 750px;
-    font-size: 1.25rem;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  .research-focus {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .section-label {
-    padding-top: 35px;
-    color: var(--subtle);
-  }
-
-  .areas {
-    border-left: 1px solid var(--line);
-  }
-
-  .areas article {
-    padding: 35px 0 40px 40px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .areas article:last-child {
-    border-bottom: none;
-  }
-
-  .index {
+  .entry-meta.first {
+    margin: 0 0 4px;
     font-size: 0.8rem;
-    color: var(--subtle);
-  }
-
-  .areas h2 {
-    margin: 15px 0 10px;
-    font-size: 2rem;
-    letter-spacing: -0.04em;
-  }
-
-  .areas p,
-  .main-research p {
-    max-width: 700px;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  .groups {
-    border-top: none;
-  }
-
-  .main-research {
-    max-width: 850px;
-    padding: 120px 0;
-  }
-
-  .main-research h2 {
-    margin: 25px 0 40px;
-    font-size: clamp(3rem, 6vw, 6rem);
-    line-height: 0.95;
-    letter-spacing: -0.06em;
-  }
-
-  .main-research p {
-    font-size: 1.15rem;
-  }
-
-  @media (max-width: 700px) {
-    .research-page {
-      padding-top: 80px;
-    }
-
-    .research-focus {
-      grid-template-columns: 1fr;
-    }
-
-    .section-label {
-      padding: 25px 0;
-    }
-
-    .areas {
-      border-left: none;
-      border-top: 1px solid var(--line);
-    }
-
-    .areas article {
-      padding-left: 0;
-    }
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 </style>

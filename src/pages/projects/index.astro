@@ -58,14 +58,13 @@ const projects = [
   },
   {
     number: "06",
-    title: "PITANE · Portal de Informações sobre Tecnologia Assistiva",
+    title: "PITANE · Portal sobre Tecnologias Assistivas",
     category: "Acessibilidade / Gestão de Conteúdo",
     description:
-      "Portal de Informações sobre Tecnologia Assistiva para Pessoas com Necessidades Especiais, do Núcleo de Apoio à Inclusão da PUC Minas. Desenvolvido em iniciação científica (2009–2010), com foco em acessibilidade e disseminação do conhecimento; publicado pela PUC Minas em 2014.",
+      "Portal de informação do Núcleo de Apoio à Inclusão da PUC Minas, desenvolvido em iniciação científica com foco em acessibilidade e disseminação do conhecimento.",
     technologies: ["Acessibilidade", "Usabilidade", "Joomla", "CMS"],
-    status: "Concluído · 2009–2014",
-    href: "http://www.contagem.pucminas.br/pitane/",
-    linkLabel: "Visitar o portal",
+    status: "Concluído · 2009–2010",
+    href: "#",
   },
 ];
 ---
@@ -135,7 +134,7 @@ const projects = [
                   target={project.href.startsWith("http") ? "_blank" : undefined}
                   rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 >
-                  {project.linkLabel ?? (project.href.startsWith("http") ? "Ver publicação" : "Ver projeto")}
+                  {project.href.startsWith("http") ? "Ver publicação" : "Ver projeto"}
                   <span aria-hidden="true">→</span>
                   {project.href.startsWith("http") && <span class="sr-only">(abre em nova aba)</span>}
                 </a>

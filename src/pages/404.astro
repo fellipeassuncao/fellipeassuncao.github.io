@@ -2,36 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Página não encontrada — Felipe Assunção">
-  <section class="not-found">
-    <p class="eyebrow">Erro 404</p>
-    <h1>Página não<br />encontrada.</h1>
-    <p>O endereço pode ter mudado. Comece pela <a href="/">página inicial</a> ou veja os <a href="/projects">projetos</a>.</p>
-  </section>
+<BaseLayout title="Página não encontrada">
+  <div class="page">
+    <header class="page-header">
+      <p class="kicker">Erro 404</p>
+      <h1>Página não encontrada</h1>
+      <p class="lede">
+        O endereço pode ter mudado. Comece pela <a href="/">página inicial</a>,
+        veja a <a href="/research">pesquisa</a> ou as <a href="/publications">publicações</a>.
+      </p>
+    </header>
+  </div>
 </BaseLayout>
-
-<style>
-  .not-found {
-    min-height: 70vh;
-    padding: 140px 0;
-  }
-
-  .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  h1 {
-    margin: 25px 0 40px;
-    font-size: clamp(3.5rem, 9vw, 8rem);
-    line-height: 0.88;
-    letter-spacing: -0.075em;
-  }
-
-  p:last-child {
-    font-size: 1.2rem;
-    color: var(--muted);
-  }
-</style>

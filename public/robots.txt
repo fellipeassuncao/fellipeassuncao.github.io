@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fellipeassuncao.github.io/sitemap.xml

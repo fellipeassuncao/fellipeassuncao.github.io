@@ -17,6 +17,7 @@ export interface Publication {
   url?: string;
   doi?: string;
   featured?: boolean;
+  alsoAs?: { text: string; url?: string };
 }
 
 export const publications: Publication[] = [
@@ -84,14 +85,10 @@ export const publications: Publication[] = [
     venue: "21º Congresso Brasileiro de Ensino Superior a Distância (ESUD) e 10º CIESUD, Belo Horizonte",
     type: "Trabalho completo em evento",
     url: "https://submissoes.netel.ufabc.edu.br/index.php/esud2025/article/view/37",
-  },
-  {
-    year: 2025,
-    title: "A inteligência artificial generativa na educação superior a distância: desafios éticos na produção de conteúdo",
-    authors: "ASSUNÇÃO, F. M.; LIMA, G. B.; JUNQUEIRA, M. R.; VIEIRA, T. T.; SANTANA, V. A.",
-    venue: "Conecta IF · XIV Semana de Produção Científica, IFB, Brasília",
-    type: "Resumo expandido",
-    url: "https://editora.ifb.edu.br/documents/278/RESUMOS-Volume-1_ajuste_final_-_print.pdf",
+    alsoAs: {
+      text: "Também apresentado como resumo expandido no Conecta IF · XIV Semana de Produção Científica (IFB, 2025)",
+      url: "https://editora.ifb.edu.br/documents/278/RESUMOS-Volume-1_ajuste_final_-_print.pdf",
+    },
   },
   {
     year: 2023,

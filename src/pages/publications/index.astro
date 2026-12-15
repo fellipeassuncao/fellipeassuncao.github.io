@@ -1,19 +1,27 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { profile } from "../../data/profile";
-import { publications, publicationTypes, toBibtex } from "../../data/publications";
+import { profile, academicLinks } from "../../data/profile";
+import { publications, toBibtex, type PublicationType } from "../../data/publications";
 
-const years = [...new Set(publications.map((publication) => publication.year))]
-  .sort((a, b) => b - a);
+const groupsOrder: { label: string; types: PublicationType[] }[] = [
+  { label: "Artigos em periódicos", types: ["Artigo em periódico"] },
+  { label: "Livros e capítulos", types: ["Livro organizado", "Capítulo de livro"] },
+  { label: "Trabalhos em eventos", types: ["Trabalho completo em evento", "Resumo expandido"] },
+];
 
-const countByType = publicationTypes
-  .map((type) => ({
-    type,
-    count: publications.filter((publication) => publication.type === type).length,
+const grouped = groupsOrder
+  .map((g) => ({
+    ...g,
+    items: publications.filter((p) => g.types.includes(p.type)).sort((a, b) => b.year - a.year),
   }))
-  .filter((item) => item.count > 0);
+  .filter((g) => g.items.length);
 
-const lattes = profile.links.find((link) => link.label === "Currículo Lattes");
+const lattes = academicLinks.find((l) => l.label === "Currículo Lattes");
+const scholar = academicLinks.find((l) => l.label === "Google Scholar");
+const orcid = academicLinks.find((l) => l.label === "ORCID");
+
+const highlight = (authors: string) =>
+  authors.split(profile.citationName).flatMap((part, i, arr) => (i < arr.length - 1 ? [part, null] : [part]));
 
 const schemaType: Record<string, string> = {
   "Artigo em periódico": "ScholarlyArticle",
@@ -26,7 +34,7 @@ const schemaType: Record<string, string> = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Publicações de Felipe Moreira de Assunção",
+  name: `Publicações de ${profile.fullName}`,
   itemListElement: publications.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
@@ -44,229 +52,100 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Publicações — Felipe Assunção"
+  title="Publicações"
+  description="Publicações de Felipe Moreira de Assunção em Inteligência Artificial, Ciência da Informação, organização do conhecimento, visão computacional e educação digital."
   jsonLd={jsonLd}
-  description="Produção científica de Felipe Assunção em Inteligência Artificial, Ciência da Informação, organização do conhecimento, visão computacional e educação digital."
 >
-  <section class="publications-page">
-
-    <header class="intro">
-      <p class="eyebrow">Pesquisa / Publicações</p>
-
-      <h1>
-        Informação,
-        inteligência artificial
-        e conhecimento.
-      </h1>
-
-      <p class="lead">
-        Produção em Ciência da Informação, Inteligência Artificial, visão
-        computacional, organização do conhecimento e educação digital.
-        {lattes && (
-          <>
-            {" "}A lista completa e atualizada está no{" "}
-            <a href={lattes.url} target="_blank" rel="noopener noreferrer">Currículo Lattes</a>.
-          </>
-        )}
+  <div class="page">
+    <header class="page-header">
+      <p class="kicker">Publicações</p>
+      <h1>Publicações</h1>
+      <p class="lede">
+        Artigos, capítulos e trabalhos em eventos. A lista completa também está
+        no {lattes && <a href={lattes.url} target="_blank" rel="noopener noreferrer">Currículo Lattes<span class="sr-only"> (abre em nova aba)</span></a>}{orcid && <>, no <a href={orcid.url} target="_blank" rel="noopener noreferrer">ORCID<span class="sr-only"> (abre em nova aba)</span></a></>}{scholar && <> e no <a href={scholar.url} target="_blank" rel="noopener noreferrer">Google Scholar<span class="sr-only"> (abre em nova aba)</span></a></>}.
       </p>
-
-      <div class="stats">
-        <div>
-          <strong>{publications.length}</strong>
-          <span>trabalhos</span>
-        </div>
-
-        {countByType.map((item) => (
-          <div>
-            <strong>{item.count}</strong>
-            <span>{item.type}</span>
-          </div>
-        ))}
-      </div>
     </header>
 
-    <div class="publication-list">
-      {
-        years.map((year) => (
-          <section class="year-group">
-            <div class="year">{year}</div>
-
-            <div class="year-publications">
-              {publications
-                .filter((publication) => publication.year === year)
-                .map((publication) => (
-                  <article class="publication">
-                    <div class="publication-main">
-                      <p class="type">{publication.type}</p>
-                      <h2 translate="no">
-                        {publication.url ? (
-                          <a href={publication.url} target="_blank" rel="noopener noreferrer">
-                            {publication.title} <span aria-hidden="true">↗</span>
-                          </a>
-                        ) : (
-                          publication.title
-                        )}
-                      </h2>
-
-                      <p class="authors" translate="no">{publication.authors}</p>
-
-                      <div class="metadata">
-                        <span translate="no">{publication.venue}</span>
-                        {publication.doi && (
-                          <a href={`https://doi.org/${publication.doi}`} target="_blank" rel="noopener noreferrer">
-                            DOI {publication.doi}
-                          </a>
-                        )}
-                      </div>
-
-                      <details class="cite">
-                        <summary>Citar (BibTeX)</summary>
-                        <pre translate="no"><code>{toBibtex(publication)}</code></pre>
-                      </details>
-                    </div>
-                  </article>
-                ))}
-            </div>
-          </section>
-        ))
-      }
-    </div>
-
-  </section>
+    {grouped.map((group, gi) => (
+      <section class="section" aria-labelledby={`grupo-${gi}`}>
+        <div>
+          <h2 id={`grupo-${gi}`}>{group.label}</h2>
+          <p class="section-note">{group.items.length} {group.items.length === 1 ? "item" : "itens"}</p>
+        </div>
+        <ol class="entries" reversed>
+          {group.items.map((p) => (
+            <li>
+              <span class="when">{p.year}</span>
+              <div>
+                <p class="entry-title" translate="no">{p.title}</p>
+                <p class="authors" translate="no">
+                  {highlight(p.authors).map((part) => (part === null ? <strong>{profile.citationName}</strong> : part))}
+                </p>
+                <p class="entry-meta">
+                  {group.types.length > 1 && <span class="type">{p.type}. </span>}
+                  <em translate="no">{p.venue}</em>, {p.year}.
+                </p>
+                {p.alsoAs && (
+                  <p class="entry-meta also">
+                    {p.alsoAs.text}.
+                    {p.alsoAs.url && <> <a href={p.alsoAs.url} target="_blank" rel="noopener noreferrer">PDF<span class="sr-only"> do resumo expandido (abre em nova aba)</span></a></>}
+                  </p>
+                )}
+                <div class="entry-links">
+                  {p.doi && (
+                    <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">
+                      DOI: {p.doi}<span class="sr-only"> (abre em nova aba)</span>
+                    </a>
+                  )}
+                  {p.url && !p.doi && (
+                    <a href={p.url} target="_blank" rel="noopener noreferrer">
+                      Acessar<span class="sr-only"> {p.title} (abre em nova aba)</span>
+                    </a>
+                  )}
+                  <details class="cite">
+                    <summary>BibTeX</summary>
+                    <pre translate="no"><code>{toBibtex(p)}</code></pre>
+                  </details>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
 
 <style>
-  .publications-page {
-    padding: 120px 0 100px;
-  }
-
-  .intro {
-    max-width: 1000px;
-    padding-bottom: 100px;
-  }
-
-  .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  h1 {
-    max-width: 1000px;
-    margin: 25px 0 40px;
-    font-size: clamp(3.5rem, 7vw, 7rem);
-    line-height: 0.9;
-    letter-spacing: -0.07em;
-  }
-
-  .lead {
-    max-width: 700px;
-    font-size: 1.2rem;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px 50px;
-    margin-top: 60px;
-    padding-top: 30px;
-    border-top: 1px solid var(--line);
-  }
-
-  .stats div {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .stats strong {
-    font-size: 2rem;
-    letter-spacing: -0.04em;
-  }
-
-  .stats span {
-    font-size: 0.8rem;
-    color: var(--subtle);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .publication-list {
-    border-top: 1px solid var(--line);
-  }
-
-  .year-group {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .year {
-    padding: 35px 20px 35px 0;
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-  .year-publications {
-    border-left: 1px solid var(--line);
-  }
-
-  .publication {
-    padding: 35px 0 35px 40px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .publication:last-child {
-    border-bottom: none;
-  }
-
-  .type {
-    margin: 0 0 12px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--subtle);
-  }
-
-  .publication h2 a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .publication h2 a:hover {
-    text-decoration: underline;
-  }
-
   .authors {
-    max-width: 800px;
-    margin: 14px 0 0;
+    margin: 6px 0 0;
+    font-size: 0.93rem;
+    line-height: 1.55;
     color: var(--muted);
+  }
+
+  .authors strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .entry-meta em {
+    font-style: italic;
+  }
+
+  .also {
     font-size: 0.9rem;
-    line-height: 1.5;
   }
 
-  .lead a {
-    color: inherit;
-  }
-
-  .cite {
-    margin-top: 16px;
+  .entry-links {
+    align-items: flex-start;
   }
 
   .cite summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
     cursor: pointer;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
     list-style: none;
   }
 
@@ -274,77 +153,34 @@ const jsonLd = {
     display: none;
   }
 
-  .cite summary::before {
-    content: "+";
-    margin-right: 8px;
-    font-weight: 700;
+  .cite summary::after {
+    content: " +";
   }
 
-  .cite[open] summary::before {
-    content: "−";
+  .cite[open] summary::after {
+    content: " −";
   }
 
-  .cite summary:hover {
-    border-color: var(--text);
+  .cite {
+    flex-basis: auto;
+  }
+
+  .cite[open] {
+    flex-basis: 100%;
   }
 
   .cite pre {
-    max-width: 800px;
-    margin: 12px 0 0;
-    padding: 16px;
+    max-width: 760px;
+    margin: 10px 0 0;
+    padding: 14px 16px;
     overflow-x: auto;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 4px;
     font-size: 0.8rem;
     line-height: 1.5;
     white-space: pre-wrap;
     word-break: break-word;
-  }
-
-  .publication h2 {
-    max-width: 800px;
-    margin: 0;
-    font-size: clamp(1.3rem, 2.2vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    font-weight: 600;
-  }
-
-  .metadata a {
-    color: inherit;
-  }
-
-  .metadata {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    line-height: 1.5;
-    margin-top: 18px;
-    color: var(--subtle);
-    font-size: 0.8rem;
-  }
-
-  @media (max-width: 700px) {
-    .publications-page {
-      padding-top: 80px;
-    }
-
-    .stats {
-      gap: 25px;
-      flex-wrap: wrap;
-    }
-
-    .year-group {
-      grid-template-columns: 70px 1fr;
-    }
-
-    .publication {
-      padding-left: 20px;
-    }
-
-    .year {
-      padding-right: 10px;
-    }
+    color: var(--text);
   }
 </style>
