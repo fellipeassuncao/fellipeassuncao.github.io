@@ -84,9 +84,12 @@ import { profile, education, experience, awards, exhibitions } from "../data/pro
     </section>
 
     <section class="section" aria-labelledby="atuacao">
-      <h2 id="atuacao">Atuação</h2>
+      <div>
+        <h2 id="atuacao">Trajetória profissional</h2>
+        <p class="section-note">Pesquisa e ensino estão em <a href="/research">Pesquisa</a> e <a href="/teaching">Docência</a>.</p>
+      </div>
       <ul class="entries">
-        {experience.map((item) => (
+        {experience.filter((item) => !item.area).map((item) => (
           <li>
             <span class="when">{item.period}</span>
             <div>

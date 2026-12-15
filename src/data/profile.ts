@@ -96,10 +96,12 @@ export const education = [
   },
 ];
 
-export const experience = [
+// area: "research" ou "teaching" aparece em Pesquisa ou Docência; sem area, em Sobre (trajetória).
+export const experience: { period: string; role: string; institution: string; detail?: string; area?: "research" | "teaching" }[] = [
   {
     period: "2025 – atual",
     role: "Pesquisador bolsista · DATALAB",
+    area: "research",
     institution: "Universidade Federal do Rio Grande do Sul (UFRGS)",
     detail:
       "IA aplicada à indexação e recuperação de informação científica com tesauros da área da saúde (MeSH e DeCS).",
@@ -107,6 +109,7 @@ export const experience = [
   {
     period: "2024 – atual",
     role: "Pesquisador · Grupo de Pesquisa NEEDED",
+    area: "research",
     institution: "UFMG · Diretoria de Educação a Distância e Educação Digital",
     detail: "Linha de pesquisa: Inteligência Artificial na Educação a Distância e Educação Digital.",
   },
@@ -119,12 +122,14 @@ export const experience = [
   {
     period: "2020 – 2024",
     role: "Professor",
+    area: "teaching",
     institution: "Instituto de Gestão em Tecnologia da Informação (IGTI)",
     detail: "Redes Neurais Convolucionais e Processamento de Linguagem Natural.",
   },
   {
     period: "2020 – 2023",
     role: "Mentor e professor",
+    area: "teaching",
     institution: "Mentorama",
     detail: "Mentor e desenvolvedor do curso Python do Zero.",
   },
@@ -137,6 +142,11 @@ export const experience = [
     period: "2022",
     role: "Cientista de Dados",
     institution: "Rocketmat · FUNDEP",
+  },
+  {
+    period: "2007 – 2009",
+    role: "Assistente administrativo",
+    institution: "Prefeitura de Belo Horizonte",
   },
 ];
 
