@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("artigos"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const fmt = (d: Date) => d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout
+  title="Artigos"
+  description="Artigos de Felipe Moreira de Assunção sobre inteligência artificial, organização do conhecimento e recuperação da informação."
+>
+  <div class="page">
+    <header class="page-header">
+      <p class="kicker">Conteúdo</p>
+      <h1>Artigos</h1>
+      <p class="lede">Textos sobre IA com critério, organização do conhecimento e como fazer a informação certa ser encontrada.</p>
+    </header>
+
+    {posts.length === 0 ? (
+      <section class="section">
+        <h2>Em breve</h2>
+        <p class="entry-desc first">
+          Os primeiros artigos estão a caminho. Enquanto isso, veja os <a href="/videos">vídeos</a> ou faça o
+          <a href="/diagnostico-online">diagnóstico online</a>.
+        </p>
+      </section>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <a class="post plain-link" href={`/artigos/${post.id}`}>
+              <time class="when" datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+              <span class="post-title">{post.data.title}</span>
+              <span class="post-desc">{post.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .entry-desc.first {
+    margin-top: 0;
+  }
+
+  .post-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text) !important;
+    text-decoration: none !important;
+  }
+
+  .post-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .post-desc {
+    grid-column: 2;
+    margin-top: 8px;
+    max-width: var(--measure);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .post:hover .post-title {
+    color: var(--accent);
+  }
+
+  @media (max-width: 800px) {
+    .post {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .post-desc {
+      grid-column: 1;
+    }
+  }
+</style>

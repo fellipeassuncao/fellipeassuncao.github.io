@@ -5,19 +5,19 @@ import { repos } from "../../data/media";
 const repo = repos.find((r) => r.project === "Expansor de Buscas");
 
 const steps = [
-  { title: "Consulta original", text: "O pesquisador informa um ou mais termos da sua estratégia de busca." },
-  { title: "Vocabulários controlados", text: "A ferramenta consulta tesauros especializados e encontra traduções e termos relacionados." },
-  { title: "Expansão com IA (opcional)", text: "Um modelo de linguagem sugere sinônimos e termos que não estão no tesauro selecionado." },
-  { title: "Consulta expandida", text: "Os termos são organizados numa estratégia de busca mais abrangente, que o pesquisador revisa e decide o que usar." },
+  { title: "Consulta original", text: "O pesquisador informa um termo, como “Coração” ou “Heart”, ou combina vários com AND." },
+  { title: "Vocabulários controlados", text: "A ferramenta localiza o conceito no MeSH e no DeCS e reúne definições, traduções e sinônimos, complementados pela Wikipédia." },
+  { title: "Expansão com IA (opcional)", text: "Se ativado, o ChatGPT sugere traduções, sinônimos e termos relacionados que podem não estar nos tesauros." },
+  { title: "Consulta expandida", text: "Os termos são unidos por OR, com links para SciELO, PubMed, Scopus, BVS, Mendeley Data e Zenodo. O pesquisador revisa e decide o que usar." },
 ];
 
-const thesauri = ["DeCS/MeSH", "AGROVOC", "Tesauro da UNESCO", "Tesauro da NASA", "Multidisciplinar"];
-const technologies = ["Modelos de linguagem (LLMs)", "OpenAI API", "Busca multilíngue", "APIs de tesauros"];
+const sources = ["MeSH (UMLS)", "DeCS", "Wikipédia", "ChatGPT (opcional)"];
+const technologies = ["PHP 8.2+", "API JSON", "OpenAI API", "Licença MIT"];
 ---
 
 <BaseLayout
   title="Expansor de Buscas"
-  description="Expansor de Buscas: ferramenta de expansão multilíngue de consultas científicas com tesauros (DeCS/MeSH, AGROVOC) e modelos de linguagem, desenvolvida no DATALAB/UFRGS."
+  description="Expansor de Buscas: ferramenta aberta que expande buscas científicas em saúde com traduções e sinônimos do MeSH, do DeCS e da Wikipédia e, opcionalmente, do ChatGPT. DATALAB/UFRGS."
 >
   <div class="page">
     <nav class="crumbs" aria-label="Você está em">
@@ -25,11 +25,11 @@ const technologies = ["Modelos de linguagem (LLMs)", "OpenAI API", "Busca multil
     </nav>
 
     <header class="page-header">
-      <p class="kicker">Ferramenta · 2025 · DATALAB/UFRGS</p>
+      <p class="kicker">Ferramenta · Versão 1.0.0 · 2025 · DATALAB/UFRGS</p>
       <h1>Expansor de Buscas</h1>
       <p class="lede">
-        Expansão multilíngue de consultas, assistida por IA, para a
-        recuperação da informação científica.
+        Digite um termo da área da saúde e receba traduções, sinônimos e termos relacionados em
+        outros idiomas, para encontrar mais artigos relevantes na sua busca.
       </p>
       <div class="actions">
         <a class="btn" href="https://www.infoxzone.com.br/datalab/expansordebuscas/" target="_blank" rel="noopener noreferrer">
@@ -84,22 +84,45 @@ const technologies = ["Modelos de linguagem (LLMs)", "OpenAI API", "Busca multil
     <section class="section" aria-labelledby="fontes">
       <h2 id="fontes">Fontes e tecnologia</h2>
       <div>
-        <p class="entry-meta first">Tesauros</p>
-        <ul class="tags">{thesauri.map((t) => <li>{t}</li>)}</ul>
+        <p class="entry-meta first">Fontes da versão 1.0.0</p>
+        <ul class="tags">{sources.map((t) => <li>{t}</li>)}</ul>
         <p class="entry-meta first spaced">Tecnologia</p>
         <ul class="tags">{technologies.map((t) => <li>{t}</li>)}</ul>
+        <p class="entry-desc version-note">
+          A versão 1.0.0, com código no GitHub, é dedicada à área da saúde. A versão
+          disponível online também oferece busca em outras áreas, com AGROVOC e os
+          tesauros da UNESCO e da NASA.
+        </p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="publicacao">
-      <h2 id="publicacao">Publicação</h2>
+    <section class="section" aria-labelledby="equipe">
+      <h2 id="equipe">Equipe e apoio</h2>
       <div class="prose">
         <p>
-          MONTEIRO, J. H. V.; MONTEIRO, M. E. V.; WENDT, L. G.; SEHN, A. P.;
-          <strong>ASSUNÇÃO, F. M.</strong>; KREBS, L. M.; SILVA, F. C. C.
+          Tiago Rodrigo Marçal Murakami (<em>in memoriam</em>): concepção e protótipo.
+          Felipe Moreira de Assunção: desenvolvimento da versão 1.0.0 a partir do protótipo.
+          Maria Elisabeth Vasconcellos Monteiro: concepção e pesquisa.
+          Fabiano Couto Corrêa da Silva: concepção e coordenação do projeto.
+        </p>
+        <p>Desenvolvido no DATALAB/UFRGS, com financiamento do CNPq.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="citar">
+      <h2 id="citar">Como citar</h2>
+      <div class="prose">
+        <p>
+          <span class="cite-kind">Software:</span> MURAKAMI, T. R. M.; <strong>ASSUNÇÃO, F. M.</strong>; MONTEIRO, M. E. V.;
+          SILVA, F. C. C. <em>Expansor de Consultas de Pesquisa Multilíngue</em>. Versão 1.0.0.
+          Porto Alegre: Datalab UFRGS, 2025. Software.
+        </p>
+        <p>
+          <span class="cite-kind">Artigo:</span> MONTEIRO, M. E. V.; WENDT, L. G.; SEHN, A. P.;
+          <strong>ASSUNÇÃO, F. M.</strong>; MONTEIRO-KREBS, L.; SILVA, F. C. C.
           <span translate="no">Utilizando inteligência artificial e tesauros multilíngues para a
           construção de uma ferramenta de tradução de termos científicos</span>.
-          <em>VIII Encontro da ISKO Brasil</em>, Porto Alegre, 2025.
+          <em>ISKO Brasil</em>, n. 8, 2025.
         </p>
       </div>
     </section>
@@ -168,5 +191,13 @@ const technologies = ["Modelos de linguagem (LLMs)", "OpenAI API", "Busca multil
 
   .tags {
     margin-top: 10px;
+  }
+
+  .version-note {
+    margin-top: 24px;
+  }
+
+  .cite-kind {
+    font-weight: 600;
   }
 </style>

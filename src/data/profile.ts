@@ -9,7 +9,7 @@ export const profile = {
   headline: "Pesquisador em Inteligência Artificial e Ciência da Informação",
   location: "Belo Horizonte · Brasil",
   summary:
-    "Pesquisador e profissional interdisciplinar com atuação em Inteligência Artificial, Ciência da Informação, Educação Digital e Recuperação da Informação Científica.",
+    "Felipe Moreira de Assunção faz a IA encontrar a resposta certa nos documentos das organizações e pesquisa como tornar a ciência mais fácil de encontrar com IA e vocabulários científicos.",
 
   photo: {
     src: "/images/felipe-assuncao-640.webp",

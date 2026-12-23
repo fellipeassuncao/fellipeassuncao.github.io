@@ -6,18 +6,47 @@ import { repos } from "../../data/media";
 
 <BaseLayout
   title="Pesquisa"
-  description="Pesquisa de Felipe Moreira de Assunção: enriquecimento semântico de metadados científicos com sistemas de organização do conhecimento (DeCS/MeSH), recuperação da informação e IA na educação."
+  description="Felipe Moreira de Assunção pesquisa como usar IA e vocabulários científicos (DeCS/MeSH) para tornar a ciência mais fácil de encontrar, em qualquer idioma, e o uso ético da IA na educação."
 >
   <div class="page">
     <header class="page-header">
       <p class="kicker">Pesquisa</p>
-      <h1>Organização do conhecimento para a recuperação da informação científica</h1>
+      <h1>Pesquiso como usar IA para tornar a ciência mais fácil de encontrar.</h1>
       <p class="lede">
-        Minha pesquisa une a Ciência da Informação e a Inteligência Artificial:
-        vocabulários controlados e ontologias dão o fundamento semântico, e os
-        modelos de linguagem dão flexibilidade. O critério continua humano.
+        Uma pesquisadora prepara uma revisão sobre tratamentos para infarto. Busca “infarto” e recebe
+        uma lista que parece completa, mas ficam de fora os estudos que escrevem “ataque cardíaco”,
+        “síndrome coronariana aguda” ou “myocardial infarction”. A revisão sai incompleta, as
+        conclusões ficam enviesadas, e ninguém percebe, porque o que falta não aparece na tela.
       </p>
+      <p class="lede">
+        Minha pesquisa ataca esse ponto cego: combino vocabulários científicos, como os tesauros de
+        saúde DeCS/MeSH, com modelos de linguagem para que a busca em bases como a SciELO entenda
+        que palavras diferentes, em idiomas diferentes, falam da mesma coisa.
+      </p>
+      <p class="bridge">
+        O mesmo problema aparece nas organizações, quando a IA consulta documentos escritos com
+        palavras diferentes. <a href="/servicos">Veja como aplico isso no mercado</a>.
+      </p>
+      <p class="signature">A IA é a ferramenta. O critério é humano.</p>
     </header>
+
+    <section class="section" aria-labelledby="frentes">
+      <h2 id="frentes">Três frentes</h2>
+      <ul class="fronts">
+        <li>
+          <p class="entry-title">Organização do conhecimento</p>
+          <p class="entry-desc">Dar à IA um vocabulário comum, para que ela entenda que termos diferentes falam da mesma coisa.</p>
+        </li>
+        <li>
+          <p class="entry-title">Recuperação da informação</p>
+          <p class="entry-desc">Encontrar o artigo certo em qualquer idioma, com buscas que podem ser repetidas e verificadas.</p>
+        </li>
+        <li>
+          <p class="entry-title">IA na educação</p>
+          <p class="entry-desc">Usar IA generativa no ensino e na ciência com ética e critério.</p>
+        </li>
+      </ul>
+    </section>
 
     <section class="section" aria-labelledby="atual">
       <div>
@@ -107,6 +136,39 @@ import { repos } from "../../data/media";
 </BaseLayout>
 
 <style>
+  .signature {
+    margin: 18px 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+
+  .fronts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fronts li {
+    padding-top: 14px;
+    border-top: 2px solid var(--accent);
+  }
+
+  .fronts .entry-desc {
+    margin-top: 6px;
+  }
+
+  @media (max-width: 800px) {
+    .fronts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+
   .research-title {
     margin-bottom: 14px;
     font-size: 1.3rem;
@@ -119,5 +181,17 @@ import { repos } from "../../data/media";
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+  }
+  .lede + .lede {
+    margin-top: 16px;
+  }
+
+  .bridge {
+    max-width: 44em;
+    margin: 20px 0 0;
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+    line-height: 1.6;
+    color: var(--muted);
   }
 </style>

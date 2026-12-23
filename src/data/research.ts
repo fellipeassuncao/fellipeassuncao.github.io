@@ -5,10 +5,10 @@ export const currentResearch = {
   title: "Enriquecimento semântico de metadados científicos com Sistemas de Organização do Conhecimento",
   short: "Enriquecimento semântico de metadados científicos",
   summary:
-    "Investigo como Sistemas de Organização do Conhecimento, como os tesauros DeCS/MeSH, podem enriquecer semanticamente os metadados de artigos científicos e melhorar a recuperação da informação, com foco na SciELO e na área de Ciências da Saúde.",
+    "Quem busca “infarto” numa base científica perde, sem perceber, os estudos que escrevem “ataque cardíaco” ou “myocardial infarction”, e uma revisão de literatura pode sair incompleta por isso. Investigo como vocabulários científicos, como os tesauros de saúde DeCS/MeSH, podem enriquecer as informações que descrevem cada artigo (os metadados), para que a busca na SciELO encontre o que importa, em qualquer idioma.",
   details: [
-    "O ponto de partida é um corpus de metadados da SciELO em Ciências da Saúde, vinculado aos conceitos multilíngues do DeCS/MeSH por meio de regras explícitas de vinculação e desambiguação.",
-    "Um protótipo compara três estratégias de recuperação: busca lexical, busca semântica com embeddings e busca enriquecida por vocabulário controlado. Em paralelo, uma revisão de escopo, conduzida segundo as diretrizes JBI e PRISMA-ScR, mapeia a literatura sobre o tema.",
+    "O ponto de partida será um corpus de metadados da SciELO em Ciências da Saúde, vinculado aos conceitos multilíngues do DeCS/MeSH por meio de regras explícitas de vinculação e desambiguação.",
+    "As próximas etapas, em andamento, são um protótipo para comparar três estratégias de recuperação (busca lexical, busca semântica com embeddings e busca enriquecida por vocabulário controlado) e uma revisão de escopo sobre o tema, segundo as diretrizes JBI e PRISMA-ScR.",
   ],
   keywords: ["Recuperação da informação", "Tesauros DeCS/MeSH", "Metadados científicos", "Ciência aberta", "SciELO", "Modelos de linguagem"],
   status: "Em andamento",
@@ -30,7 +30,7 @@ export const outputs: ResearchOutput[] = [
     kind: "Ferramenta",
     year: "2025",
     description:
-      "Expansão multilíngue de consultas científicas que combina tesauros especializados e modelos de linguagem. Desenvolvida no DATALAB/UFRGS.",
+      "Expande termos de busca da área da saúde com traduções e sinônimos do MeSH, do DeCS e da Wikipédia e, opcionalmente, do ChatGPT. Versão 1.0.0 com código aberto, desenvolvida no DATALAB/UFRGS.",
     href: "/research/expansor-de-buscas",
   },
   {

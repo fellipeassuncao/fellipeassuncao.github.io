@@ -1,8 +1,13 @@
 import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
+import { services } from "../data/business";
 
 // Mapa do site para buscadores. Inclua aqui novas páginas que forem criadas.
-const routes = [
+const staticRoutes: { path: string; priority: string; alt?: string }[] = [
   { path: "/", priority: "1.0" },
+  { path: "/servicos", priority: "0.9" },
+  { path: "/diagnostico-online", priority: "0.8" },
+  { path: "/artigos", priority: "0.7" },
   { path: "/research", priority: "0.9" },
   { path: "/research/expansor-de-buscas", priority: "0.7" },
   { path: "/publications", priority: "0.9" },
@@ -11,9 +16,16 @@ const routes = [
   { path: "/about", priority: "0.8", alt: "/en" },
   { path: "/en", priority: "0.8", alt: "/about" },
   { path: "/contact", priority: "0.5" },
+  { path: "/privacidade", priority: "0.2" },
 ];
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
+  const posts = (await getCollection("artigos")).filter((p) => !p.data.draft);
+  const routes = [
+    ...staticRoutes,
+    ...services.map((s) => ({ path: `/servicos/${s.slug}`, priority: "0.9" })),
+    ...posts.map((p) => ({ path: `/artigos/${p.id}`, priority: "0.6" })),
+  ];
   const today = new Date().toISOString().slice(0, 10);
   const url = (p: string) => new URL(p, site).toString();
   const body = `<?xml version="1.0" encoding="UTF-8"?>

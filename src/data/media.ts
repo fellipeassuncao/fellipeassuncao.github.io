@@ -1,3 +1,5 @@
+import videosData from "./cms/videos.json";
+// Vídeos em destaque e repositórios ficam em src/data/cms/videos.json (editáveis pelo painel /admin).
 // Vídeos e repositórios ligados aos projetos.
 //
 // ÚLTIMOS VÍDEOS: entram sozinhos, a partir do canal configurado em
@@ -29,20 +31,6 @@ export interface Repo {
   project?: string;
 }
 
-export const videos: Video[] = [
-  {
-    id: "wYPtvhxR5OY",
-    list: "PLyJDjM4K7hRDmf_oj8pxYKHnYmtkFutfk",
-    title: "Python e carreira em desenvolvimento",
-    description:
-      "Série de aulas introdutórias sobre como se tornar programador Python: jornada de aprendizado, carreira e primeiros comandos. Produzida para a Mentorama.",
-    year: 2021,
-    topic: "Educação · Programação",
-    project: "Python do Zero",
-  },
-];
+export const videos: Video[] = videosData.videos as Video[];
 
-export const repos: Repo[] = [
-  // Exemplo:
-  // { repo: "fellipeassuncao/expansor-de-buscas", project: "Expansor de Buscas" },
-];
+export const repos: Repo[] = videosData.repos as Repo[];

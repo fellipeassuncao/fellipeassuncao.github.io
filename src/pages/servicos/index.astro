@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { services, company, method } from "../../data/business";
+---
+
+<BaseLayout
+  title="Serviços"
+  description="Diagnóstico de busca e IA para organizações, palestras e workshops para equipes e mentoria individual com Felipe Moreira de Assunção."
+>
+  <div class="page">
+    <header class="page-header">
+      <p class="kicker">Serviços</p>
+      <h1>Como posso ajudar</h1>
+      <p class="lede">
+        Antes de prometer, eu meço. Todo serviço parte do mesmo princípio: organizar a informação
+        que a IA vai consultar e conferir, com números, se ela encontra a resposta certa.
+      </p>
+    </header>
+
+    <ol class="ladder">
+      {services.map((s, i) => (
+        <li class={`rung accent-${s.accent}`}>
+          <a class="plain-link" href={`/servicos/${s.slug}`}>
+            <span class="rung-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span class="rung-body">
+              <span class="rung-tier">
+                {s.tier}
+                {s.company && <span class="seal" translate="no">{company.name}</span>}
+              </span>
+              <span class="rung-name">{s.name}</span>
+              <span class="rung-short">{s.short}</span>
+            </span>
+            <span class="rung-facts">
+              {s.facts.slice(0, 2).map((f) => <span><b>{f.label}:</b> {f.value}</span>)}
+            </span>
+            <span class="rung-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <section class="section" aria-labelledby="comeco">
+      <h2 id="comeco">Não sabe por onde começar?</h2>
+      <div>
+        <p class="entry-desc first">
+          Faça o diagnóstico online gratuito: em cerca de três minutos, você recebe uma nota de 0 a 100
+          para os documentos da sua organização e a recomendação do próximo passo.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/diagnostico-online">Fazer o diagnóstico online</a>
+          <a class="btn btn-outline" href="/#metodo">Conhecer o {method.name}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .ladder {
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--text);
+  }
+
+  .rung {
+    --svc: var(--accent);
+  }
+
+  .rung.accent-plum {
+    --svc: var(--plum);
+  }
+
+  .rung a {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 240px 32px;
+    gap: 24px;
+    align-items: center;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text) !important;
+    text-decoration: none !important;
+  }
+
+  .rung-n {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--svc);
+  }
+
+  .rung-tier {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--svc);
+  }
+
+  .seal {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--plum);
+    color: #fff;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .rung-name {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .rung-short {
+    display: block;
+    margin-top: 8px;
+    max-width: 46em;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .rung-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+    color: var(--subtle);
+  }
+
+  .rung-facts b {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .rung-arrow {
+    justify-self: end;
+    font-size: 1.3rem;
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  .rung a:hover .rung-name,
+  .rung a:hover .rung-arrow {
+    color: var(--svc);
+  }
+
+  .rung a:hover .rung-arrow {
+    transform: translateX(4px);
+  }
+
+  .entry-desc.first {
+    margin-top: 0;
+  }
+
+  @media (max-width: 900px) {
+    .rung a {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 12px 16px;
+    }
+
+    .rung-facts {
+      grid-column: 2;
+    }
+
+    .rung-arrow {
+      display: none;
+    }
+  }
+</style>

@@ -1,29 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 import { profile } from "../data/profile";
-import { publications } from "../data/publications";
-import { news } from "../data/news";
-import { currentResearch } from "../data/research";
+import { services, method, company, contact } from "../data/business";
 
-const selected = publications.filter((publication) => publication.featured).slice(0, 4);
+const posts = (await getCollection("artigos"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
 
-// Três eixos da pesquisa (cada um leva a uma página, sem repetir conteúdo).
-const pillars = [
-  {
-    n: "01",
-    title: "Organização do conhecimento",
-    text: "Tesauros, ontologias e vocabulários controlados como base semântica.",
-  },
-  {
-    n: "02",
-    title: "Recuperação da informação",
-    text: "Busca lexical, semântica e enriquecida, multilíngue e reprodutível.",
-  },
-  {
-    n: "03",
-    title: "IA na educação",
-    text: "Uso ético da IA generativa no ensino superior e na ciência aberta.",
-  },
+const ctaHref = contact.scheduling || "/contact";
+const ctaExternal = Boolean(contact.scheduling);
+
+const problems = [
+  { title: "Documentos dispersos", text: "Versões repetidas, pastas sem padrão e informação que só uma pessoa sabe onde está." },
+  { title: "Sem vocabulário comum", text: "Cada equipe, época ou idioma chama a mesma coisa por um nome diferente, e a IA não sabe que os termos são equivalentes." },
+  { title: "Ninguém mede o acerto", text: "A IA responde com confiança, mas ninguém verifica se a resposta veio do documento certo." },
 ];
 
 // Grafo de conhecimento decorativo, desenhado na margem ao redor do retrato.
@@ -45,33 +37,33 @@ const accent = new Set([1, 3, 6, 10, 13]);
 ---
 
 <BaseLayout
-  fullTitle="Felipe Moreira de Assunção — Pesquisador em Inteligência Artificial e Ciência da Informação"
-  description="Felipe Moreira de Assunção é pesquisador em Inteligência Artificial e Ciência da Informação (UFMG/UFRGS). Recuperação da informação científica, organização do conhecimento e IA na educação."
+  fullTitle="Felipe Moreira de Assunção — IA que encontra a resposta certa nos seus documentos"
+  description="Estratégia de IA que começa pela informação: faço a IA encontrar a resposta certa nos documentos da sua organização, organizo o que ela consulta e meço os acertos. Pesquisador em IA e Ciência da Informação (UFRGS e UFMG)."
 >
-  <!-- ABERTURA -->
   <section class="hero" aria-labelledby="nome">
     <div class="hero-text">
-      <h1 id="nome" class="name" translate="no">Felipe Moreira de Assunção</h1>
-      <p class="role">Pesquisador em Inteligência Artificial e Ciência da Informação</p>
+      <p class="name"><span translate="no">Felipe Moreira de Assunção</span></p>
+      <p class="role">Estratégia de IA que começa pela informação</p>
 
-      <p class="statement">
-        A IA é a ferramenta.<br />
-        <em>O critério é humano.</em>
-      </p>
+      <h1 id="nome" class="statement">
+        Faço a IA encontrar a <em>resposta certa</em> nos documentos da sua organização.
+      </h1>
 
       <p class="intro">
-        Estudo como sistemas de organização do conhecimento e modelos de
-        linguagem podem tornar a informação científica mais fácil de encontrar,
-        organizar e compreender.
+        Organizo a informação que a IA consulta e meço os acertos antes de você confiar nas respostas.
       </p>
 
+      <p class="signature">A IA é a ferramenta. O critério é humano.</p>
+
       <div class="hero-actions">
-        <a class="btn" href="/research">Conhecer a pesquisa <span aria-hidden="true">→</span></a>
-        <a class="btn btn-outline" href="/about#cv">Currículo</a>
+        <a class="btn" href="/diagnostico-online">Fazer o diagnóstico gratuito <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href={ctaHref} target={ctaExternal ? "_blank" : undefined} rel={ctaExternal ? "noopener noreferrer" : undefined}>
+          Agendar conversa{ctaExternal && <span class="sr-only"> (abre em nova aba)</span>}
+        </a>
       </div>
 
       <ul class="facts" aria-label="Afiliações">
-        <li><span translate="no">DATALAB</span> · UFRGS</li>
+        <li>Pesquisador em IA e Ciência da Informação · <span translate="no">DATALAB</span>, UFRGS</li>
         <li><span translate="no">NEEDED</span> · UFMG</li>
         <li>Mestre em Informática · PUC Minas</li>
       </ul>
@@ -89,91 +81,152 @@ const accent = new Set([1, 3, 6, 10, 13]);
       </svg>
       <picture>
         <source srcset={`${profile.photo.small} 480w, ${profile.photo.src} 640w`} sizes="(max-width: 900px) 60vw, 380px" type="image/webp" />
-        <img
-          src={profile.photo.fallback}
-          width={profile.photo.width}
-          height={profile.photo.height}
-          alt={profile.photo.alt}
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
+        <img src={profile.photo.fallback} width={profile.photo.width} height={profile.photo.height} alt={profile.photo.alt} loading="eager" decoding="async" fetchpriority="high" />
       </picture>
     </figure>
   </section>
 
-  <!-- PESQUISA (faixa escura) -->
-  <section class="band" aria-labelledby="pesquisa-atual">
-    <div class="band-inner">
-      <p class="label light" id="pesquisa-atual">Pesquisa atual</p>
-      <h2 class="band-title">{currentResearch.title}</h2>
-      <p class="band-text">{currentResearch.summary}</p>
-      <a class="band-link" href="/research">Ver a pesquisa completa <span aria-hidden="true">→</span></a>
 
-      <ol class="pillars">
-        {pillars.map((p) => (
-          <li>
-            <span class="pillar-n" aria-hidden="true">{p.n}</span>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+  <section class="section-wide problem" aria-labelledby="problema">
+    <p class="label">O problema</p>
+    <h2 id="problema" class="big-title">A IA não erra por falta de inteligência. <em>Erra por falta de organização.</em></h2>
+    <figure class="scenario">
+      <p class="scenario-label">Um exemplo comum</p>
+      <blockquote>
+        <p>
+          Uma gestora pergunta à IA da empresa quais contratos permitem{" "}<strong>rescisão</strong> antecipada.
+          A IA responde com segurança e cita três documentos. Mas os contratos mais antigos dizem{" "}
+          <strong>distrato</strong>, o jurídico escreve <strong>resilição</strong> e o fornecedor estrangeiro
+          usa{" "}<strong translate="no">termination</strong>.
+        </p>
+        <p>
+          A resposta parece certa, mas está incompleta, e a decisão é tomada com metade da informação.
+          Ninguém percebe, porque o que falta não aparece na tela.
+        </p>
+      </blockquote>
+      <figcaption>A IA não errou por falta de inteligência. Ninguém ensinou a ela que essas palavras significam a mesma coisa na sua organização.</figcaption>
+    </figure>
+    <ol class="problems">
+      {problems.map((p, i) => (
+        <li>
+          <span class="p-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="answer"><strong>Antes de prometer, eu meço.</strong> Cada trabalho começa medindo se a IA encontra a resposta certa nos seus documentos, e termina medindo de novo.</p>
   </section>
 
-  <!-- PUBLICAÇÕES -->
-  <section class="section-wide" aria-labelledby="pubs">
+  <section class="section-wide" aria-labelledby="servicos">
     <header class="row-head">
-      <h2 id="pubs" class="label">Publicações selecionadas</h2>
-      <a href="/publications">Todas as publicações</a>
+      <h2 id="servicos" class="label">Serviços</h2>
+      <a href="/servicos">Ver todos os serviços</a>
     </header>
-
-    <ul class="pub-list">
-      {selected.map((p) => (
-        <li>
-          <a class="pub plain-link" href={p.doi ? `https://doi.org/${p.doi}` : (p.url ?? "/publications")} target={p.url ? "_blank" : undefined} rel={p.url ? "noopener noreferrer" : undefined}>
-            <span class="pub-year">{p.year}</span>
-            <span class="pub-body">
-              <span class="pub-title" translate="no">{p.title}</span>
-              <span class="pub-venue" translate="no">{p.venue}</span>
+    <ul class="svc-grid">
+      {services.map((s) => (
+        <li class={`svc accent-${s.accent}`}>
+          <a class="plain-link" href={`/servicos/${s.slug}`}>
+            <span class="svc-tier">
+              {s.tier}
+              {s.company && <span class="seal" translate="no">{company.name}</span>}
             </span>
-            <span class="pub-arrow" aria-hidden="true">↗</span>
-            {p.url && <span class="sr-only">(abre em nova aba)</span>}
+            <span class="svc-name">{s.name}</span>
+            <span class="svc-short">{s.short}</span>
+            <span class="svc-more">{s.cta} <span aria-hidden="true">→</span></span>
           </a>
         </li>
       ))}
     </ul>
   </section>
 
-  <!-- NOVIDADES -->
-  <section class="section-wide" aria-labelledby="novidades">
-    <header class="row-head">
-      <h2 id="novidades" class="label">Novidades</h2>
-    </header>
-
-    <ul class="news">
-      {news.map((item) => (
+  <section class="section-wide method" id="metodo" aria-labelledby="metodo-titulo">
+    <p class="label">Como eu trabalho</p>
+    <h2 id="metodo-titulo" class="big-title">{method.name}</h2>
+    <p class="method-sum">{method.summary}</p>
+    <ol class="mapa">
+      {method.steps.map((step) => (
         <li>
-          <span class="news-year">{item.year}</span>
-          <p>{item.text}</p>
-          {item.url && (
-            <a href={item.url} target="_blank" rel="noopener noreferrer">
-              Saiba mais<span class="sr-only"> (abre em nova aba)</span>
-            </a>
-          )}
+          <span class="mapa-letter" aria-hidden="true">{step.letter}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
         </li>
       ))}
+    </ol>
+  </section>
+
+  <section class="band" aria-labelledby="autoridade">
+    <div class="band-inner">
+      <p class="label light">Baseado em pesquisa</p>
+      <h2 id="autoridade" class="band-title">Um método que nasce da pesquisa, e não da moda.</h2>
+      <p class="band-text">
+        Na ciência, o mesmo problema deixa revisões incompletas: quem busca “infarto” perde os estudos que
+        escrevem “ataque cardíaco” ou “myocardial infarction”. É disso que trata a minha pesquisa, e é esse
+        rigor que eu levo para a sua organização.
+      </p>
+      <div class="band-links">
+        <a class="band-link" href="/research">Conhecer a pesquisa <span aria-hidden="true">→</span></a>
+        <a class="band-link" href="/publications">Publicações <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wide" aria-labelledby="gratis">
+    <header class="row-head">
+      <h2 id="gratis" class="label">Comece de graça</h2>
+    </header>
+    <ul class="free">
+      <li>
+        <a class="plain-link" href="/diagnostico-online">
+          <span class="free-tag">Diagnóstico online · 3 minutos</span>
+          <span class="free-name">Sua informação está pronta para a IA?</span>
+          <span class="free-text">Receba na hora um índice de 0 a 100 e o próximo passo recomendado. Sem cadastro.</span>
+          <span class="svc-more">Fazer o diagnóstico <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="plain-link" href="/research/expansor-de-buscas">
+          <span class="free-tag">Ferramenta aberta</span>
+          <span class="free-name">Expansor de Buscas</span>
+          <span class="free-text">Digite um termo da área da saúde e receba traduções e sinônimos em outros idiomas, para encontrar mais artigos relevantes.</span>
+          <span class="svc-more">Conhecer a ferramenta <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
     </ul>
   </section>
 
-  <!-- CONTATO -->
+  {posts.length > 0 && (
+    <section class="section-wide" aria-labelledby="artigos">
+      <header class="row-head">
+        <h2 id="artigos" class="label">Artigos recentes</h2>
+        <a href="/artigos">Todos os artigos</a>
+      </header>
+      <ul class="pub-list">
+        {posts.map((p) => (
+          <li>
+            <a class="pub plain-link" href={`/artigos/${p.id}`}>
+              <span class="pub-year">{p.data.date.getUTCFullYear()}</span>
+              <span class="pub-body">
+                <span class="pub-title">{p.data.title}</span>
+                <span class="pub-venue">{p.data.description}</span>
+              </span>
+              <span class="pub-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="cta" aria-labelledby="conversar">
-    <p class="label">Pesquisa, parceria, palestra ou curso</p>
+    <p class="label">Antes de investir em IA</p>
     <h2 id="conversar" class="cta-title">Vamos <em>conversar.</em></h2>
+    <p class="cta-text">Sua organização vai usar IA nos próprios documentos? Converse comigo antes de investir: em 30 minutos, você sai sabendo por onde começar.</p>
     <div class="hero-actions">
-      {profile.email && <a class="btn" href={`mailto:${profile.email}`}>Enviar e-mail</a>}
-      <a class="btn btn-outline" href="/contact">Outros contatos</a>
+      <a class="btn" href={ctaHref} target={ctaExternal ? "_blank" : undefined} rel={ctaExternal ? "noopener noreferrer" : undefined}>
+        Agendar conversa{ctaExternal && <span class="sr-only"> (abre em nova aba)</span>}
+      </a>
+      <a class="btn btn-outline" href="/diagnostico-online">Fazer o diagnóstico gratuito</a>
     </div>
   </section>
 </BaseLayout>
@@ -221,13 +274,13 @@ const accent = new Set([1, 3, 6, 10, 13]);
   }
 
   .statement {
-    margin: 40px 0 0;
+    margin: 36px 0 0;
     font-family: var(--serif);
-    font-size: clamp(3rem, 7vw, 6.25rem);
+    font-size: clamp(2.5rem, 5vw, 4.4rem);
     font-weight: 600;
     font-variation-settings: "opsz" 60;
-    line-height: 0.98;
-    letter-spacing: -0.03em;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     color: var(--text);
     text-wrap: balance;
   }
@@ -236,6 +289,22 @@ const accent = new Set([1, 3, 6, 10, 13]);
     font-weight: 400;
     font-style: italic;
     color: var(--accent);
+  }
+
+  .signature {
+    margin: 20px 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+
+  .cta-text {
+    max-width: 36em;
+    margin: 24px 0 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--muted);
   }
 
   .intro {
@@ -323,91 +392,128 @@ const accent = new Set([1, 3, 6, 10, 13]);
     box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
   }
 
-  /* ---------- Faixa escura ---------- */
-  .band {
-    margin: 0 calc(50% - 50vw);
-    background: #111214;
-    color: #f3f3f1;
-  }
 
-  .band-inner {
-    width: min(1180px, calc(100% - 64px));
-    margin-inline: auto;
-    padding: 104px 0 96px;
-  }
-
-  .label.light {
-    color: #b9b9b4;
-  }
-
-  .band-title {
-    max-width: 22em;
-    margin: 20px 0 0;
-    font-family: var(--serif);
-    font-size: clamp(1.9rem, 3.6vw, 3rem);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: #fff;
-  }
-
-  .band-text {
-    max-width: 40em;
-    margin: 24px 0 0;
-    font-size: 1.12rem;
-    line-height: 1.7;
-    color: #cfcfca;
-  }
-
-  .band-link {
-    display: inline-block;
-    margin-top: 24px;
-    color: #fff !important;
-    font-weight: 600;
-    text-decoration-color: #8ea2ff !important;
-  }
-
-  .band-link:hover {
-    color: #b8c5ff !important;
-  }
-
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
-    margin: 72px 0 0;
-    padding: 32px 0 0;
-    list-style: none;
-    border-top: 1px solid #3a3b3e;
-  }
-
-  .pillar-n {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: #8ea2ff;
-  }
-
-  .pillars h3 {
-    margin: 12px 0 0;
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    font-weight: 500;
-    color: #fff;
-  }
-
-  .pillars p {
-    margin: 8px 0 0;
-    line-height: 1.6;
-    color: #b9b9b4;
-  }
-
-  /* ---------- Publicações ---------- */
+  /* ---------- Problema ---------- */
   .section-wide {
     padding: 96px 0 24px;
   }
 
+  .big-title {
+    max-width: 18em;
+    margin: 18px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .big-title em {
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .problems,
+  .mapa {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .problems li {
+    padding-top: 20px;
+    border-top: 1px solid var(--text);
+  }
+
+  .p-n {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .problems h3,
+  .mapa h3 {
+    margin: 10px 0 0;
+    font-size: 1.35rem;
+  }
+
+  .problems p,
+  .mapa p {
+    margin: 8px 0 0;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .scenario {
+    max-width: 46em;
+    margin: 48px 0 0;
+    padding: 28px 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  .scenario-label {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .scenario blockquote {
+    margin: 14px 0 0;
+    padding: 0;
+  }
+
+  .scenario blockquote p {
+    margin: 0 0 12px;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  .scenario blockquote strong {
+    color: var(--accent);
+  }
+
+  .scenario figcaption {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  @media (max-width: 600px) {
+    .scenario { padding: 22px 20px; }
+  }
+
+  .answer {
+    max-width: 44em;
+    margin: 56px 0 0;
+    padding: 24px 28px;
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .answer strong {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--text);
+  }
+
+  /* ---------- Serviços ---------- */
   .row-head {
     display: flex;
     align-items: baseline;
@@ -422,8 +528,168 @@ const accent = new Set([1, 3, 6, 10, 13]);
     font-weight: 600;
   }
 
-  .pub-list,
-  .news {
+  .svc-grid,
+  .free {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .svc {
+    --svc: var(--accent);
+  }
+
+  .svc.accent-plum {
+    --svc: var(--plum);
+  }
+
+  .svc a,
+  .free a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--svc, var(--text));
+    background: var(--surface);
+    color: var(--text) !important;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .svc a:hover,
+  .free a:hover {
+    border-color: var(--svc, var(--text));
+    transform: translateY(-2px);
+  }
+
+  .svc-tier,
+  .free-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--svc, var(--subtle));
+  }
+
+  .seal {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--plum);
+    color: #fff;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .svc-name,
+  .free-name {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .svc-short,
+  .free-text {
+    flex: 1;
+    margin-top: 10px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .svc-more {
+    margin-top: 20px;
+    font-weight: 600;
+    color: var(--svc, var(--accent));
+  }
+
+  /* ---------- Método ---------- */
+  .method-sum {
+    max-width: 40em;
+    margin: 16px 0 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .mapa {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mapa-letter {
+    display: block;
+    font-family: var(--serif);
+    font-size: 4.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  /* ---------- Faixa escura ---------- */
+  .band {
+    margin: 96px calc(50% - 50vw) 0;
+    background: var(--ink);
+    color: #f3f3f1;
+  }
+
+  .band-inner {
+    width: min(1180px, calc(100% - 64px));
+    margin-inline: auto;
+    padding: 96px 0;
+  }
+
+  .label.light {
+    color: #b9b9b4;
+  }
+
+  .band-title {
+    max-width: 20em;
+    margin: 20px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-weight: 500;
+    line-height: 1.12;
+    color: #fff;
+  }
+
+  .band-text {
+    max-width: 44em;
+    margin: 20px 0 0;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: #cfcfca;
+  }
+
+  .band-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 40px;
+  }
+
+  .band-link {
+    color: #fff !important;
+    font-weight: 600;
+    text-decoration-color: #8ea2ff !important;
+  }
+
+  .band-link:hover {
+    color: #b8c5ff !important;
+  }
+
+  /* ---------- Artigos ---------- */
+  .pub-list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -441,77 +707,30 @@ const accent = new Set([1, 3, 6, 10, 13]);
   }
 
   .pub-year {
-    font-size: 0.95rem;
-    font-variant-numeric: tabular-nums;
     color: var(--subtle);
   }
 
   .pub-title {
     display: block;
     font-family: var(--serif);
-    font-size: clamp(1.25rem, 2vw, 1.6rem);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    transition: color 0.15s ease;
+    font-size: 1.5rem;
+    font-weight: 600;
   }
 
   .pub-venue {
     display: block;
     margin-top: 8px;
-    font-size: 0.95rem;
     color: var(--subtle);
   }
 
-  .pub-arrow {
-    justify-self: end;
-    font-size: 1.2rem;
-    transition: transform 0.15s ease, color 0.15s ease;
-  }
-
   .pub:hover .pub-title,
-  .pub:focus-visible .pub-title,
   .pub:hover .pub-arrow {
     color: var(--accent);
   }
 
-  .pub:hover .pub-arrow {
-    transform: translate(3px, -3px);
-  }
-
-  /* ---------- Novidades ---------- */
-  .news {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
-    padding-top: 32px;
-  }
-
-  .news-year {
-    display: block;
-    font-family: var(--serif);
-    font-size: 2.2rem;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--text);
-  }
-
-  .news p {
-    margin: 14px 0 0;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .news a {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
   /* ---------- Contato ---------- */
   .cta {
-    margin-top: 96px;
+    margin-top: 72px;
     padding: 96px 0 120px;
     border-top: 1px solid var(--text);
   }
@@ -530,7 +749,6 @@ const accent = new Set([1, 3, 6, 10, 13]);
     color: var(--accent);
   }
 
-  /* ---------- Telas menores ---------- */
   @media (max-width: 900px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
@@ -544,10 +762,12 @@ const accent = new Set([1, 3, 6, 10, 13]);
       width: min(86%, 400px);
     }
 
-    .pillars,
-    .news {
+    .problems,
+    .mapa,
+    .svc-grid,
+    .free {
       grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
+      gap: 28px;
     }
 
     .band-inner {
@@ -556,18 +776,18 @@ const accent = new Set([1, 3, 6, 10, 13]);
     }
 
     .pub {
-      grid-template-columns: minmax(0, 1fr) 24px;
-      gap: 8px 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
     }
 
-    .pub-year {
-      grid-column: 1 / -1;
+    .pub-arrow {
+      display: none;
     }
   }
 
   @media (max-width: 600px) {
     .statement {
-      font-size: clamp(2.6rem, 12vw, 3.4rem);
+      font-size: clamp(2.1rem, 9vw, 2.8rem);
     }
 
     .facts {

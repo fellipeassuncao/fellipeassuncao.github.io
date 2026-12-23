@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+
+// Data da última atualização desta política.
+const updated = "21 de dezembro de 2026";
+---
+
+<BaseLayout
+  title="Política de privacidade"
+  description="Como Felipe Moreira de Assunção trata os dados enviados pelo diagnóstico online e pelos formulários de contato do site."
+>
+  <div class="page">
+    <header class="page-header">
+      <p class="kicker">Privacidade</p>
+      <h1>Política de privacidade</h1>
+      <p class="lede">
+        Este site coleta apenas os dados que você decide enviar, e só os usa para responder ao seu pedido.
+      </p>
+    </header>
+
+    <div class="prose">
+      <h2>Quem é o responsável</h2>
+      <p>
+        <span translate="no">{profile.name}</span>, que pode ser contatado pelo e-mail{" "}
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+      </p>
+
+      <h2>Que dados são coletados</h2>
+      <p>
+        O questionário do diagnóstico online é calculado no seu navegador, e a nota não é enviada a
+        ninguém se você não preencher o formulário. Se preencher, são enviados os dados informados (nome,
+        e-mail, WhatsApp opcional, organização, cargo, setor, tamanho, ferramentas e as situações que você
+        descreveu), as respostas do questionário, a nota e a página de origem da visita.
+      </p>
+
+      <h2>Para que são usados</h2>
+      <ul>
+        <li>Enviar o resultado detalhado e responder ao seu pedido.</li>
+        <li>Avaliar se o Raio-X ao vivo ou outro serviço faz sentido para a sua organização.</li>
+        <li>
+          Entender, de forma agregada e sem identificar ninguém, os desafios mais comuns das organizações,
+          para melhorar os serviços e os conteúdos.
+        </li>
+      </ul>
+      <p>Os dados não são vendidos nem compartilhados com terceiros para fins de marketing.</p>
+
+      <h2>Onde ficam e por quanto tempo</h2>
+      <p>
+        Os dados ficam numa planilha de acesso restrito, em conta Google do responsável, e são mantidos
+        por até 24 meses após o último contato, ou até você pedir a exclusão.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir acesso, correção ou
+        exclusão dos seus dados, ou retirar a autorização, a qualquer momento, pelo e-mail acima.
+      </p>
+
+      <p class="updated">Última atualização: {updated}.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 44em;
+  }
+
+  .prose h2 {
+    margin: 36px 0 8px;
+    font-size: 1.3rem;
+  }
+
+  .prose p,
+  .prose li {
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .updated {
+    margin-top: 40px;
+    font-size: 0.9rem;
+  }
+</style>

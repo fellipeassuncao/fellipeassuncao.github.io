@@ -1,0 +1,131 @@
+# Painel de conteúdo (Decap CMS)
+# No computador: rode "npx decap-server" e "npm run dev", e abra http://localhost:4321/admin
+# Online: veja a seção "Painel de conteúdo" no README para ativar o login pelo GitHub.
+
+backend:
+  name: github
+  repo: fellipeassuncao/fellipeassuncao.github.io
+  branch: main
+  commit_messages:
+    create: "Publica artigo: {{slug}}"
+    update: "Atualiza artigo: {{slug}}"
+    delete: "Remove artigo: {{slug}}"
+
+local_backend: true
+locale: pt
+site_url: https://fellipeassuncao.github.io
+display_url: https://fellipeassuncao.github.io
+
+media_folder: public/images/artigos
+public_folder: /images/artigos
+
+collections:
+  - name: artigos
+    label: Artigos
+    label_singular: Artigo
+    folder: src/content/artigos
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    summary: "{{title}} · {{date}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Resumo (aparece na lista e no Google)", name: "description", widget: "text" }
+      - { label: "Data", name: "date", widget: "datetime", date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Temas", name: "tags", widget: "list", required: false, default: [] }
+      - { label: "Imagem de capa", name: "cover", widget: "image", required: false }
+      - { label: "Descrição da imagem (acessibilidade)", name: "coverAlt", widget: "string", required: false }
+      - { label: "Rascunho (não publicar ainda)", name: "draft", widget: "boolean", default: false }
+      - { label: "Texto", name: "body", widget: "markdown" }
+
+  - name: dados
+    label: Conteúdo do site
+    files:
+      - name: novidades
+        label: Novidades, palestras e eventos
+        file: src/data/cms/novidades.json
+        format: json
+        fields:
+          - label: "Novidades (as 3 primeiras aparecem na página inicial)"
+            name: news
+            widget: list
+            summary: "{{fields.year}} · {{fields.text}}"
+            fields:
+              - { label: "Ano", name: year, widget: number, value_type: int }
+              - { label: "Texto", name: text, widget: text }
+              - { label: "Link (opcional)", name: url, widget: string, required: false }
+          - label: "Palestras e mídia"
+            name: talks
+            widget: list
+            summary: "{{fields.year}} · {{fields.title}}"
+            fields:
+              - { label: "Ano", name: year, widget: number, value_type: int }
+              - { label: "Título", name: title, widget: string }
+              - { label: "Tipo (palestra, mídia, mediação...)", name: kind, widget: string }
+              - { label: "Evento ou veículo", name: event, widget: string }
+              - { label: "Link (opcional)", name: url, widget: string, required: false }
+          - label: "Organização de eventos"
+            name: organizing
+            widget: list
+            summary: "{{fields.year}} · {{fields.text}}"
+            fields:
+              - { label: "Ano", name: year, widget: number, value_type: int }
+              - { label: "Descrição", name: text, widget: string }
+              - { label: "Link (opcional)", name: url, widget: string, required: false }
+
+      - name: publicacoes
+        label: Publicações
+        file: src/data/cms/publicacoes.json
+        format: json
+        fields:
+          - label: Publicações
+            name: items
+            widget: list
+            summary: "{{fields.year}} · {{fields.title}}"
+            fields:
+              - { label: "Ano", name: year, widget: number, value_type: int }
+              - { label: "Título", name: title, widget: string }
+              - { label: "Autores (formato ABNT, separados por ;)", name: authors, widget: text }
+              - { label: "Local de publicação (revista, evento, editora)", name: venue, widget: string }
+              - label: "Tipo"
+                name: type
+                widget: select
+                options: ["Artigo em periódico", "Livro organizado", "Capítulo de livro", "Trabalho completo em evento", "Resumo expandido"]
+              - { label: "Link", name: url, widget: string, required: false }
+              - { label: "DOI (só o código, ex.: 10.1109/...)", name: doi, widget: string, required: false }
+              - { label: "Destaque na página inicial e na página em inglês", name: featured, widget: boolean, default: false, required: false }
+              - label: "Também publicado como (opcional)"
+                name: alsoAs
+                widget: object
+                required: false
+                fields:
+                  - { label: "Descrição", name: text, widget: string, required: false }
+                  - { label: "Link", name: url, widget: string, required: false }
+
+      - name: videos
+        label: Vídeos em destaque e repositórios
+        file: src/data/cms/videos.json
+        format: json
+        fields:
+          - label: "Vídeos em destaque (os últimos do canal entram sozinhos)"
+            name: videos
+            widget: list
+            summary: "{{fields.year}} · {{fields.title}}"
+            fields:
+              - { label: "ID do vídeo no YouTube (depois de v= no link)", name: id, widget: string }
+              - { label: "ID da playlist (opcional, depois de list=)", name: list, widget: string, required: false }
+              - { label: "Título", name: title, widget: string }
+              - { label: "Descrição", name: description, widget: text }
+              - { label: "Ano", name: year, widget: number, value_type: int }
+              - { label: "Tema", name: topic, widget: string }
+              - { label: "Projeto relacionado (opcional)", name: project, widget: string, required: false }
+          - label: "Repositórios no GitHub"
+            name: repos
+            widget: list
+            required: false
+            summary: "{{fields.repo}}"
+            fields:
+              - { label: "Repositório (usuario/nome)", name: repo, widget: string }
+              - { label: "Título (opcional)", name: title, widget: string, required: false }
+              - { label: "Descrição (opcional)", name: description, widget: text, required: false }
+              - { label: "Projeto relacionado (ex.: Expansor de Buscas)", name: project, widget: string, required: false }

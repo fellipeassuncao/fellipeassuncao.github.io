@@ -1,0 +1,21 @@
+{
+  "videos": [
+    {
+      "id": "wYPtvhxR5OY",
+      "list": "PLyJDjM4K7hRDmf_oj8pxYKHnYmtkFutfk",
+      "title": "Python e carreira em desenvolvimento",
+      "description": "Série de aulas introdutórias sobre como se tornar programador Python: jornada de aprendizado, carreira e primeiros comandos. Produzida para a Mentorama.",
+      "year": 2021,
+      "topic": "Educação · Programação",
+      "project": "Python do Zero"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "fellipeassuncao/expansor-buscas-v1",
+      "title": "Expansor de Buscas v1.0.0",
+      "description": "Código aberto (licença MIT) da ferramenta que expande termos de busca da área da saúde com MeSH, DeCS, Wikipédia e, opcionalmente, ChatGPT.",
+      "project": "Expansor de Buscas"
+    }
+  ]
+}

@@ -1,31 +1,72 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile, academicLinks, socialLinks } from "../data/profile";
+import { services, contact, whatsappLink, mailtoLink } from "../data/business";
+
+const intents = [
+  ...services.map((s) => ({ title: s.name, text: s.short, subject: s.name, message: s.intent, page: `/servicos/${s.slug}` })),
+  {
+    title: "Pesquisa e colaboração acadêmica",
+    text: "Coautoria, projetos, bancas e parcerias em recuperação da informação e organização do conhecimento.",
+    subject: "Colaboração em pesquisa",
+    message: "Olá, Felipe! Gostaria de conversar sobre uma colaboração em pesquisa.",
+    page: "/research",
+  },
+];
 
 const groups = [
   { id: "academicos", title: "Perfis acadêmicos", links: academicLinks },
   { id: "redes", title: "Redes e código", links: socialLinks },
 ];
+
+const scheduling = contact.scheduling;
 ---
 
 <BaseLayout
   title="Contato"
-  description="Contato de Felipe Moreira de Assunção para colaborações em pesquisa, palestras, cursos e bancas."
+  description="Fale com Felipe Moreira de Assunção sobre diagnóstico, palestras, mentoria ou colaboração em pesquisa."
 >
   <div class="page">
     <header class="page-header">
       <p class="kicker">Contato</p>
-      <h1>Contato</h1>
+      <h1>Como posso ajudar?</h1>
       <p class="lede">
-        Estou aberto a colaborações em recuperação da informação científica,
-        organização do conhecimento, dados abertos em saúde e IA na educação,
-        além de convites para palestras, cursos e bancas.
+        Escolha o assunto e a mensagem já sai preenchida. Respondo pessoalmente, em geral em até dois dias úteis.
       </p>
-      <div class="actions">
-        {profile.email && <a class="btn" href={`mailto:${profile.email}`}>Enviar e-mail</a>}
-        <a class="btn btn-outline" href="/about#cv">Ver currículo</a>
-      </div>
+      {scheduling && (
+        <div class="actions">
+          <a class="btn" href={scheduling} target="_blank" rel="noopener noreferrer">
+            Agendar uma conversa de 30 minutos<span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </div>
+      )}
     </header>
+
+    <ul class="intents">
+      {intents.map((it) => {
+        const wa = whatsappLink(it.message);
+        const mail = profile.email ? mailtoLink(profile.email, it.subject, it.message) : "";
+        return (
+          <li>
+            <h2 class="intent-title">{it.title}</h2>
+            <p class="intent-text">{it.text}</p>
+            <div class="intent-actions">
+              {wa && (
+                <a class="btn btn-sm" href={wa} target="_blank" rel="noopener noreferrer">
+                  WhatsApp<span class="sr-only"> sobre {it.title} (abre em nova aba)</span>
+                </a>
+              )}
+              {mail && (
+                <a class={wa ? "btn btn-sm btn-outline" : "btn btn-sm"} href={mail}>
+                  E-mail<span class="sr-only"> sobre {it.title}</span>
+                </a>
+              )}
+              <a class="more" href={it.page}>Saiba mais<span class="sr-only"> sobre {it.title}</span></a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
 
     {profile.email && (
       <section class="section" aria-labelledby="email">
@@ -53,6 +94,49 @@ const groups = [
 </BaseLayout>
 
 <style>
+  .intents {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+    margin: 0 0 40px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .intents li {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+  }
+
+  .intent-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .intent-text {
+    flex: 1;
+    margin: 8px 0 0;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .intent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 20px;
+  }
+
+  .more {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
   .entry-desc.first {
     margin-top: 0;
     font-size: 1.08rem;

@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+import { profile } from "../../data/profile";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("artigos")).filter((p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  author: { "@type": "Person", name: profile.fullName, url: Astro.site?.toString() },
+  image: post.data.cover ? new URL(post.data.cover, Astro.site).toString() : undefined,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} jsonLd={jsonLd}>
+  <article class="page article">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="/artigos">Artigos</a> <span aria-hidden="true">/</span> <span aria-current="page">{post.data.title}</span>
+    </nav>
+
+    <header class="page-header">
+      <p class="kicker"><time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time></p>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+    </header>
+
+    {post.data.cover && (
+      <img class="cover" src={post.data.cover} alt={post.data.coverAlt ?? ""} loading="eager" />
+    )}
+
+    <div class="prose article-body">
+      <Content />
+    </div>
+
+    <aside class="article-cta" aria-label="Próximo passo">
+      <p class="kicker">Próximo passo</p>
+      <p class="cta-text">Quer saber se a IA vai encontrar as respostas certas nos documentos da sua organização?</p>
+      <div class="actions">
+        <a class="btn" href="/diagnostico-online">Fazer o diagnóstico online</a>
+        <a class="btn btn-outline" href="/servicos/diagnostico">Conhecer o diagnóstico completo</a>
+      </div>
+    </aside>
+  </article>
+</BaseLayout>
+
+<style>
+  .crumbs {
+    margin-bottom: 28px;
+    font-size: 0.9rem;
+    color: var(--subtle);
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    margin: 0 0 40px;
+    border-radius: 4px;
+  }
+
+  .article-body :global(h2) {
+    margin: 2em 0 0.6em;
+    font-size: 1.6rem;
+  }
+
+  .article-body :global(h3) {
+    margin: 1.6em 0 0.5em;
+  }
+
+  .article-body :global(ul),
+  .article-body :global(ol) {
+    margin: 0 0 1.1em;
+    padding-left: 1.3em;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .article-body :global(blockquote) {
+    margin: 1.5em 0;
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid var(--accent);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+
+  .article-body :global(code) {
+    font-size: 0.92em;
+  }
+
+  .article-cta {
+    max-width: var(--measure);
+    margin-top: 64px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+  }
+
+  .cta-text {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1.35;
+  }
+</style>
