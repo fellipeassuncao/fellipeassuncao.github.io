@@ -32,7 +32,7 @@ const technologies = ["PHP 8.2+", "API JSON", "OpenAI API", "Licença MIT"];
         outros idiomas, para encontrar mais artigos relevantes na sua busca.
       </p>
       <div class="actions">
-        <a class="btn" href="https://www.infoxzone.com.br/datalab/expansordebuscas/" target="_blank" rel="noopener noreferrer">
+        <a class="btn" href="https://www.infoxzone.com.br/datalab/expansordebuscas_v1/" target="_blank" rel="noopener noreferrer">
           Acessar a ferramenta<span class="sr-only"> (abre em nova aba)</span>
         </a>
         <a class="btn btn-outline" href="https://isko.org.br/ojs/index.php/iskobrasil/article/view/82" target="_blank" rel="noopener noreferrer">
@@ -89,9 +89,24 @@ const technologies = ["PHP 8.2+", "API JSON", "OpenAI API", "Licença MIT"];
         <p class="entry-meta first spaced">Tecnologia</p>
         <ul class="tags">{technologies.map((t) => <li>{t}</li>)}</ul>
         <p class="entry-desc version-note">
-          A versão 1.0.0, com código no GitHub, é dedicada à área da saúde. A versão
-          disponível online também oferece busca em outras áreas, com AGROVOC e os
-          tesauros da UNESCO e da NASA.
+          A versão 1.0.0 é dedicada à área da saúde. O código publicado no GitHub foi
+          revisado em dezembro de 2026, com correções e dependências atualizadas; por isso,
+          as telas e os resultados podem diferir dos apresentados no artigo de 2025.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="usar">
+      <h2 id="usar">Como usar</h2>
+      <div class="prose">
+        <p>
+          A versão 1.0.0 está disponível online. Quem preferir pode instalá-la em um servidor
+          próprio ou no computador, com Apache e PHP 8.2 ou superior (por exemplo, o XAMPP). DeCS e Wikipédia funcionam sem chave de
+          acesso; na instalação própria, o MeSH e o ChatGPT exigem as suas chaves.
+        </p>
+        <p>
+          A busca também pode ser feita por uma API, que devolve os resultados em JSON para uso
+          em outros sistemas. O passo a passo está no README do repositório.
         </p>
       </div>
     </section>
@@ -115,13 +130,14 @@ const technologies = ["PHP 8.2+", "API JSON", "OpenAI API", "Licença MIT"];
         <p>
           <span class="cite-kind">Software:</span> MURAKAMI, T. R. M.; <strong>ASSUNÇÃO, F. M.</strong>; MONTEIRO, M. E. V.;
           SILVA, F. C. C. <em>Expansor de Consultas de Pesquisa Multilíngue</em>. Versão 1.0.0.
-          Porto Alegre: Datalab UFRGS, 2025. Software.
+          Porto Alegre: Datalab UFRGS, 2025. Software.{" "}
+          {repo && <>Disponível em: <a href={`https://github.com/${repo.repo}`} target="_blank" rel="noopener noreferrer">github.com/{repo.repo}<span class="sr-only"> (abre em nova aba)</span></a>.</>}
         </p>
         <p>
-          <span class="cite-kind">Artigo:</span> MONTEIRO, M. E. V.; WENDT, L. G.; SEHN, A. P.;
-          <strong>ASSUNÇÃO, F. M.</strong>; MONTEIRO-KREBS, L.; SILVA, F. C. C.
+          <span class="cite-kind">Artigo:</span> MONTEIRO, M. E. V.; WENDT, L. G.; SEHN, A. P.;{" "}
+          <strong>ASSUNÇÃO, F. M.</strong>; MONTEIRO-KREBS, L.; SILVA, F. C. C.{" "}
           <span translate="no">Utilizando inteligência artificial e tesauros multilíngues para a
-          construção de uma ferramenta de tradução de termos científicos</span>.
+          construção de uma ferramenta de tradução de termos científicos</span>.{" "}
           <em>ISKO Brasil</em>, n. 8, 2025.
         </p>
       </div>
